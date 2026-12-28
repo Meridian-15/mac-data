@@ -1,7 +1,7 @@
 company,machine,chip,memory_gb,place,price_month_usd,price_week_usd,price_day_usd,availability,available_from,how_many,price_month,price_week,price_day,currency,tax,price_checked_on,availability_checked_on,source_url,note
 MacMiniForRent,Mac mini,M6,16,"Istanbul, Türkiye",79.51,37.41,9.35,now,,6,79.51,37.41,9.35,USD,not mentioned,2026-12-28,2026-12-28,https://macminiforrent.com/pricing,
 MacMetro,Mac mini,M6,16,"New York, US",108,,,none,,,108,,,USD,not mentioned,2026-12-28,2026-12-28,https://macmetro.com/,
-Macyou,Mac mini,M6,16,"Prague, Czechia and Dallas, US",118,,,now,,,118,,,USD,not mentioned,2026-12-27,2026-12-28,https://macyou.co/pricing,
+Macyou,Mac mini,M6,16,"Prague, Czechia and Dallas, US",118,,,now,,,118,,,USD,not mentioned,2026-12-28,2026-12-28,https://macyou.co/pricing,
 MacDuty,Mac mini,M6,16,Romania,121.92,53.47,10.69,now,,,114,50,10,EUR,not recorded,2026-12-27,2026-12-27,https://macduty.com/mac-mini-m6,
 Virtualized,Mac mini,M6,16,,124.99,,,none,,,124.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
 MacHive,Mac mini,M6,16,UK,126.47,,,takes orders,,,99,,,GBP,not recorded,2026-12-27,2026-12-27,https://machive.co.uk/,512 GB disk.
@@ -10,7 +10,7 @@ RentAMac,Mac mini,M6,16,,129,,,not said,,,129,,,USD,not recorded,2026-12-27,2026
 MacRental,Mac mini,M6,24,"Prague, Czechia",137.97,52.41,10.69,later,2027-01-01,,129,49,10,EUR,before tax,2026-12-28,2026-12-28,https://macrental.eu/availability,
 DedicatedMac,Mac mini,M6,16,"Phoenix, US",139,69,,now,,,139,69,,USD,not mentioned,2026-12-27,2026-12-28,https://dedicatedmac.io/,
 LoginMini,Mac mini,M6,16,US East Coast,139,,,later,2026-12-30,,139,,,USD,not mentioned,2026-12-28,2026-12-28,https://loginmini.com/,
-MacRun,Mac mini,M6,16,"New Jersey, US",139,59,15,none,,,139,59,15,USD,not mentioned,2026-12-28,2026-12-28,https://macrun.dev/rent-a-mac-mini,"The company says its next one comes 2026-12-28, not which Mac it is."
+MacRun,Mac mini,M6,16,"New Jersey, US",139,59,15,none,,,139,59,15,USD,not mentioned,2026-12-28,2026-12-28,https://macrun.dev/rent-a-mac-mini,"The company says its next one comes 2026-12-29, not which Mac it is."
 MacVeo,Mac mini,M6,16,"Charlotte, US",139,55,15,pre-order,,,139,55,15,USD,not recorded,2026-12-27,2026-12-27,https://macveo.com/,
 QuickServers,Mac mini,M6,16,"Phoenix, US",139,,,takes orders,,,139,,,USD,not recorded,2026-12-27,2026-12-27,https://www.quickservers.net/mac-mini-hosting,
 Roomier,Mac mini,M6,16,"Calgary, Canada",139,59,15,now,,1,139,59,15,USD,before tax,2026-12-28,2026-12-28,https://roomier.dev/mac?from=huggingface,"This is us. 245 GB disk, 130 GB of it free. The renter is a standard user, without sudo, unless they ask for administrator rights."
@@ -35,10 +35,11 @@ Mac Link,Mac mini,M6,16,United States,165,,,now,,,165,,,USD,not mentioned,2026-1
 Mac Link,Mac mini,M6,16,Vietnam,165,,,none,,,165,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.getmaclink.com/en/machines,
 Hatmac,Mac mini,M6,16,,169,,,takes orders,,,169,,,USD,not recorded,2026-12-27,2026-12-27,https://hatmac.com/mac-mini-m6-rental,
 MacMetro,Mac mini,M6,24,"New York, US",178,,,none,,,178,,,USD,not mentioned,2026-12-28,2026-12-28,https://macmetro.com/,
-MacRent,Mac mini,M6,16,"France, the Netherlands, and the US",179,99,17,now,,,179,99,17,USD,not recorded,2026-12-27,2026-12-27,https://www.macrent.cloud/,
+MacRent,Mac mini,M6,16,Europe,179,89,15,now,,,179,89,15,USD,before tax,2026-12-28,2026-12-28,https://www.macrent.cloud/,US$199 a month in the US.
 Vantix,Mac mini,M6,16,US,189.99,,,now,,10,189.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://vantixservers.com/pricing,
 Mac mini Vault,Mac mini,M6,32,"Milwaukee and Phoenix, US",194.99,,,none,,,194.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.macminivault.com/dedicated-mac-mini/,
-Macyou,Mac mini,M6,32,"Prague, Czechia and Dallas, US",198,,,now,,,198,,,USD,not mentioned,2026-12-27,2026-12-28,https://macyou.co/pricing,
+Macyou,Mac mini,M6,32,"Prague, Czechia and Dallas, US",198,,,now,,,198,,,USD,not mentioned,2026-12-28,2026-12-28,https://macyou.co/pricing,
+MacRent,Mac mini,M6,16,United States,199,,,none,,,199,,,USD,before tax,2026-12-28,2026-12-28,https://www.macrent.cloud/,
 JUUZ,Mac mini,M6,24,"Amsterdam, Netherlands",202.14,,,now,,1,189,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
 MacMiniForRent,Mac mini,M6,32,"Istanbul, Türkiye",210.2,,,now,,,210.2,,,USD,not mentioned,2026-12-28,2026-12-28,https://macminiforrent.com/pricing,
 OakHost,Mac mini,M6,32,Germany,213.9,,,none,,,200,,,EUR,before tax,2026-12-28,2026-12-28,https://www.oakhost.com/mac-mini-hosting,
@@ -48,6 +49,7 @@ DedicatedMac,Mac mini,M6,24,"Phoenix, US",229,115,,none,,,229,115,,USD,not menti
 Vantix,Mac mini,M6,24,US,229,,,now,,17,229,,,USD,not mentioned,2026-12-28,2026-12-28,https://vantixservers.com/pricing,
 Bookingmac,Mac mini,M6,16,,240,61.6,10,none,,,240,61.6,10,USD,not mentioned,2026-12-28,2026-12-28,https://bookingmac.com/pricing,
 Vantix,Mac mini,M6,32,US,259.99,,,now,,5,259.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://vantixservers.com/pricing,
+MacRent,Mac mini,M6,16,United States,,99,17,now,,,,99,17,USD,before tax,2026-12-28,2026-12-28,https://www.macrent.cloud/,
 Bookingmac,,M6 Max,24,,300,77,12.5,now,,,300,77,12.5,USD,not mentioned,2026-12-28,2026-12-28,https://bookingmac.com/pricing,
 MacMetro,Mac mini,M5 Pro,24,"New York, US",229,,,now,,,229,,,USD,not mentioned,2026-12-28,2026-12-28,https://macmetro.com/,
 macOS Cloud,Mac mini,M5 Pro,24,,239,119,28,none,,,239,119,28,USD,not mentioned,2026-12-28,2026-12-28,https://macoscloud.com/rent-mac-mini,
@@ -64,9 +66,8 @@ IPHOST,Mac Studio,M5 Max,,"Chișinău, Moldova",298.64,,,none,,,298.64,,,USD,bef
 MacMetro,Mac Studio,M5 Max,36,"New York, US",329,,,none,,,329,,,USD,not mentioned,2026-12-28,2026-12-28,https://macmetro.com/,
 UnifiedRack,,M5 Max,36,US,329,,30,none,,,329,,30,USD,before tax,2026-12-28,2026-12-28,https://unifiedrack.com/pricing,
 Bookingmac,Mac Studio,M5 Max,36,,400,,,none,,,400,,,USD,not mentioned,2026-12-28,2026-12-28,https://bookingmac.com/pricing,
-MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",480.21,,,later,2026-12-28,,449,,,EUR,before tax,2026-12-28,2026-12-28,https://macrental.eu/availability,
+MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",480.21,180.75,37.43,now,,2,449,169,35,EUR,before tax,2026-12-28,2026-12-28,https://macrental.eu/availability,
 MacRental,Mac Studio,M5 Max,128,"Prague, Czechia",694.11,255.61,52.41,now,,4,649,239,49,EUR,before tax,2026-12-28,2026-12-28,https://macrental.eu/availability,
-MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",,180.75,37.43,now,,4,,169,35,EUR,before tax,2026-12-28,2026-12-28,https://macrental.eu/availability,
 Bookingmac,Mac Studio,M5 Ultra,96,,685,,,none,,,685,,,USD,not mentioned,2026-12-28,2026-12-28,https://bookingmac.com/pricing,
 MacRental,Mac Studio,M5 Ultra,256,"Prague, Czechia",1228.86,458.82,95.19,later,2026-12-31,,1149,429,89,EUR,before tax,2026-12-28,2026-12-28,https://macrental.eu/availability,
 xaweho,Mac mini,M4,,Germany,84.49,,,none,,,79,,,EUR,included,2026-12-28,2026-12-28,https://xaweho.de/en/apple-nas/mac-mini/,"Plan ""M4 Solo""."
@@ -85,7 +86,7 @@ DedicatedMac,Mac mini,M4,16,"Phoenix, US",119,60,,now,,,119,60,,USD,not mentione
 Mac Link,Mac mini,M4,16,Cambodia,119,,,now,,,119,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.getmaclink.com/en/machines,
 Mac Link,Mac mini,M4,16,Korea,119,,,none,,,119,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.getmaclink.com/en/machines,
 Mac Link,Mac mini,M4,16,United States,119,,,now,,,119,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.getmaclink.com/en/machines,
-MacRun,Mac mini,M4,16,"New Jersey, US",119,,,none,,,119,,,USD,not mentioned,2026-12-28,2026-12-28,https://macrun.dev/rent-a-mac-mini,"The company says its next one comes 2026-12-28, not which Mac it is."
+MacRun,Mac mini,M4,16,"New Jersey, US",119,,,none,,,119,,,USD,not mentioned,2026-12-28,2026-12-28,https://macrun.dev/rent-a-mac-mini,"The company says its next one comes 2026-12-29, not which Mac it is."
 MacVeo,Mac mini,M4,16,"Charlotte, US",119,49,15,pre-order,,,119,49,15,USD,not recorded,2026-12-27,2026-12-27,https://macveo.com/,
 RentAMac,Mac mini,M4,16,,119,,,not said,,,119,,,USD,not recorded,2026-12-27,2026-12-27,https://rentamac.io/pricing/,
 HostMyApple,Mac mini,M4,16,,119.99,,,takes orders,,,119.99,,,USD,not recorded,2026-12-27,2026-12-27,https://www.hostmyapple.com/dedicated-mac-hosting,
@@ -94,7 +95,7 @@ OakHost,Mac mini,M4,16,Germany,122.99,,,none,,,115,,,EUR,before tax,2026-12-28,2
 JUUZ,Mac mini,M4,16,"Amsterdam, Netherlands",127.27,,,now,,2,119,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
 IPHOST,Mac mini,M4,16,"Chișinău, Moldova",127.38,,,now,,,127.38,,,USD,before tax,2026-12-28,2026-12-28,https://iphost.online/buy-apple-mac-dedicated-servers,
 MacWeb,Mac mini,M4,16,"Silicon Valley, US",129,,,takes orders,,,129,,,USD,not recorded,2026-12-27,2026-12-27,https://macweb.com/macmini,
-RunMac,Mac mini,M4,16,"Sydney, Australia",129,65,15,now,,,129,65,15,USD,before tax,2026-12-28,2026-12-28,https://runmac.dev/,512 GB disk.
+RunMac,Mac mini,M4,16,"Sydney, Australia",129,65,15,none,,,129,65,15,USD,before tax,2026-12-28,2026-12-28,https://runmac.dev/,512 GB disk.
 Mac mini Vault,Mac mini,M4,16,"Milwaukee and Phoenix, US",134.99,,,none,,,134.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.macminivault.com/dedicated-mac-mini/,
 IPHOST,Mac mini,M4,16,"Chișinău, Moldova",138.08,,,now,,,138.08,,,USD,before tax,2026-12-28,2026-12-28,https://iphost.online/buy-apple-mac-dedicated-servers,
 Bookingmac,Mac mini,M4,16,,140,35.93,5.83,now,,,140,35.93,5.83,USD,not mentioned,2026-12-28,2026-12-28,https://bookingmac.com/pricing,
@@ -103,6 +104,8 @@ HostMyServers,Mac mini,M4,16,France,146.61,,,none,,,137.08,,,EUR,before tax,2026
 Mac mini Vault,Mac mini,M4,16,"Milwaukee and Phoenix, US",149.99,,,none,,,149.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.macminivault.com/dedicated-mac-mini/,
 IPHOST,Mac mini,M4,24,"Chișinău, Moldova",155.21,,,now,,,155.21,,,USD,before tax,2026-12-28,2026-12-28,https://iphost.online/buy-apple-mac-dedicated-servers,
 DedicatedMac,Mac mini,M4,16,"Phoenix, US",159,80,,none,,,159,80,,USD,not mentioned,2026-12-27,2026-12-28,https://dedicatedmac.io/,512 GB disk.
+MacRent,Mac mini,M4,16,Europe,159,89,15,none,,,159,89,15,USD,before tax,2026-12-28,2026-12-28,https://www.macrent.cloud/,
+MacRent,Mac mini,M4,16,United States,159,89,15,now,,,159,89,15,USD,before tax,2026-12-28,2026-12-28,https://www.macrent.cloud/,
 Scaleway,Mac mini,M4,16,"Paris, France",159.36,,5.65,not said,,,149,,5.28,EUR,not recorded,2026-12-27,2026-12-27,https://www.scaleway.com/en/pricing/apple-silicon/,
 Vantix,Mac mini,M4,16,US,160,,,none,,,160,,,USD,not mentioned,2026-12-28,2026-12-28,https://vantixservers.com/pricing,
 MacinCloud,Mac mini,M4,16,,165,,,takes orders,,,165,,,USD,not recorded,2026-12-27,2026-12-27,https://www.macincloud.com/pages/dedicated.html,
@@ -111,13 +114,12 @@ IPHOST,Mac mini,M4,32,"Chișinău, Moldova",170.19,,,now,,,170.19,,,USD,before t
 Mac mini Vault,Mac mini,M4,32,"Milwaukee and Phoenix, US",174.99,,,none,,,174.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.macminivault.com/dedicated-mac-mini/,
 Vantix,Mac mini,M4,16,US,178,,,none,,,178,,,USD,not mentioned,2026-12-28,2026-12-28,https://vantixservers.com/pricing,
 macOS Cloud,Mac mini,M4,32,,179,99,22,none,,,179,99,22,USD,not mentioned,2026-12-28,2026-12-28,https://macoscloud.com/rent-mac-mini,
-MacRent,Mac mini,M4,16,"France, the Netherlands, and the US",179,89,15,now,,,179,89,15,USD,before tax,2026-12-28,2026-12-28,https://www.macrent.cloud/,
 IPHOST,Mac mini,M4,24,"Chișinău, Moldova",187.32,,,now,,,187.32,,,USD,before tax,2026-12-28,2026-12-28,https://iphost.online/buy-apple-mac-dedicated-servers,
 JUUZ,Mac mini,M4,24,"Amsterdam, Netherlands",191.44,,,now,,2,179,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
 HostMyServers,Mac mini,M4,32,France,195.8,,,none,,,183.08,,,EUR,before tax,2026-12-28,2026-12-28,https://www.hostmyservers.fr/en/dedicated-servers/mac-mini,
 DedicatedMac,Mac mini,M4,24,"Phoenix, US",204,122,,none,,,204,122,,USD,not mentioned,2026-12-27,2026-12-28,https://dedicatedmac.io/,
 Mac mini Vault,Mac mini,M4,32,"Milwaukee and Phoenix, US",214.99,,,none,,,214.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.macminivault.com/dedicated-mac-mini/,
-JUUZ,Mac mini,M4 Pro,24,"Amsterdam, Netherlands",191.44,,,now,,2,179,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
+JUUZ,Mac mini,M4 Pro,24,"Amsterdam, Netherlands",191.44,,,now,,1,179,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
 IPHOST,Mac mini,M4 Pro,24,"Chișinău, Moldova",191.6,,,now,,,191.6,,,USD,before tax,2026-12-28,2026-12-28,https://iphost.online/buy-apple-mac-dedicated-servers,
 MacMetro,Mac mini,M4 Pro,24,"New York, US",199,,,now,,,199,,,USD,not mentioned,2026-12-28,2026-12-28,https://macmetro.com/,
 Roundfleet,Mac mini,M4 Pro,24,"Toulouse, France",199,,,now,,,199,,,USD,before tax,2026-12-28,2026-12-28,https://www.roundfleet.com/pricing,
@@ -174,7 +176,7 @@ LoginMini,Mac mini,M1,8,US East Coast,69,,,none,,,69,,,USD,not mentioned,2026-12
 OakHost,Mac mini,M1,8,Germany,74.86,,,none,,,70,,,EUR,before tax,2026-12-28,2026-12-28,https://www.oakhost.com/mac-mini-hosting,
 JustMac,MacBook Air,M1,8,Australia,79,35,10,none,,,79,35,10,USD,not mentioned,2026-12-28,2026-12-28,https://justmac.app/en/prices,
 Virtualized,Mac mini,M1,8,,79.99,,,none,,,79.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
-JUUZ,Mac mini,M1,8,"Amsterdam, Netherlands",84.49,,,now,,3,79,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
+JUUZ,Mac mini,M1,8,"Amsterdam, Netherlands",84.49,,,now,,2,79,,,EUR,before tax,2026-12-28,2026-12-28,https://juuz.com/cloud/,
 Mac mini Vault,Mac mini,M1,16,"Milwaukee and Phoenix, US",84.99,,,none,,,84.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://www.macminivault.com/dedicated-mac-mini/,
 OakHost,Mac mini,M1,16,Germany,85.56,,,none,,,80,,,EUR,before tax,2026-12-28,2026-12-28,https://www.oakhost.com/mac-mini-hosting,
 Virtualized,Mac mini,M1,16,,89.99,,,none,,,89.99,,,USD,not mentioned,2026-12-28,2026-12-28,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,

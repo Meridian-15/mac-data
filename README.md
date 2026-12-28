@@ -27,14 +27,14 @@ A sample of builds in public repositories, not GitHub's own number. The same cou
 ## How much does it cost to rent a Mac mini in the cloud?
 
 <!-- prices -->
-**About US$119 a month for an M4 with 16 GB, and about US$140 for an M6 with 16 GB.** Those are the prices in the middle, from 30 and 28 companies. For a single day of an M6, expect US$9.35 to US$22. The table has 197 prices from 38 companies, each with the address of the page it's from.
+**About US$119 a month for an M4 with 16 GB, and about US$140 for an M6 with 16 GB.** Those are the prices in the middle, from 30 and 28 companies. For a single day of an M6, expect US$9.35 to US$22. The table has 199 prices from 38 companies, each with the address of the page it's from.
 
 | Mac mini | For a | Companies | Lowest | Middle | Highest |
 |---|---|---|---|---|---|
 | M6, 16 GB | month | 28 | US$79.51 | US$139.99 | US$240 |
-| M6, 16 GB | week | 10 | US$37.41 | US$60.30 | US$99 |
+| M6, 16 GB | week | 10 | US$37.41 | US$60.30 | US$89 |
 | M6, 16 GB | day | 10 | US$9.35 | US$15 | US$22 |
-| M4, 16 GB | month | 30 | US$85 | US$119 | US$179 |
+| M4, 16 GB | month | 30 | US$85 | US$119 | US$165 |
 | M4, 16 GB | week | 8 | US$35.93 | US$49.50 | US$89 |
 | M4, 16 GB | day | 9 | US$5.65 | US$14.99 | US$16 |
 <!-- /prices -->
