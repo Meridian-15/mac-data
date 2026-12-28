@@ -72,7 +72,8 @@ test('somebody changed the set meanwhile: Hugging Face says no, and theirs stays
   assert.match((await go({ ask })).faults[0], /412/); assert.deepEqual(went(h), ['o/prices'])
 })
 test('this folder takes over what stands online, once', async () => {
-  const h = house(), had = { 'README.md': readFileSync(new URL('../README.md', import.meta.url), 'utf8') }, now = await mirror(SETS, h.ask, n => had[n])
+  // The README without its numbers, because the one in the folder has them from the first run on.
+  const h = house(), had = { 'README.md': readFileSync(new URL('../README.md', import.meta.url), 'utf8').replace(/(<!-- (waits|prices) -->)[\s\S]*?(<!-- \/\2 -->)/g, '$1\n$3') }, now = await mirror(SETS, h.ask, n => had[n])
   assert.deepEqual(Object.keys(now).sort(), ['README.md', 'prices/prices.csv', 'prices/prices.jsonl', ...['by_day', 'by_hour', 'by_runner'].flatMap(t => [`waits/${t}.csv`, `waits/${t}.jsonl`])])
   assert.match(now['README.md'], /<!-- waits -->\n\*\*Usually seconds[\s\S]*\| `macos-26` \|[\s\S]*<!-- \/waits -->[\s\S]*<!-- prices -->\n\*\*About US\$119 a month/)
   assert.deepEqual(await mirror(SETS, h.ask, n => ({ ...had, ...now })[n]), {}); assert.throws(() => answerOf('# Another card'), /differently/)
