@@ -1,0 +1,55 @@
+name: Update
+# Twice a day by GitHub's clock, or by hand by somebody who may write here. Never on a push, and never on a pull request.
+on:
+  schedule:
+    - cron: '37 2 * * *'
+    - cron: '37 14 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  # Counts, checks and uploads. It may say who it is, and that is all: Hugging Face gives it a pass for an hour, for one set at a time.
+  publish:
+    if: github.repository == 'Meridian-15/mac-data' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - run: node --test test/*.test.js
+      - run: node update.mjs
+
+  # Brings this folder to what stands at Hugging Face, also when only one of the two sets was updated. It may write here and nowhere else.
+  keep:
+    needs: publish
+    if: ${{ !cancelled() && github.repository == 'Meridian-15/mac-data' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # the push below needs it
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - run: node mirror.mjs
+      - name: Commit what is new
+        run: |
+          git add --all
+          if git diff --cached --quiet; then echo "Nothing is new."; exit 0; fi
+          git -c user.name=Roomier -c user.email=hello@roomier.dev commit --quiet -m "Numbers of $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push
