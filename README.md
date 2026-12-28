@@ -1,6 +1,6 @@
 # How long do GitHub's Macs keep builds waiting, and what does it cost to rent one?
 
-Two free data sets, counted anew every day. Everything is here as CSV and as JSON lines, and nothing needs a key.
+Two free data sets, each with the day it was counted. Everything is here as CSV and as JSON lines, and nothing needs a key.
 
 | Data set | In this folder | At Hugging Face |
 |---|---|---|
@@ -53,10 +53,10 @@ What each column says, how we counted and what the numbers can't tell stands on 
 
 ## How it stays true
 
-- Twice a day, a [run at GitHub](.github/workflows/update.yml) reads our public pages, adds the hours and days that are over, and writes the prices anew.
-- Before anything goes up, every number is held against the page it's from by a second way ([`src/check.js`](src/check.js)). If one is off, or a page doesn't answer, that set stays as it was and the run turns red.
-- No key is stored anywhere. The run shows Hugging Face who it is and gets [a pass for an hour](https://huggingface.co/docs/hub/trusted-publishers), good for one set.
-- GitHub sometimes skips a run, so an hour can be missing in `by_hour`. The days are complete.
+- [One program](update.mjs) reads our public pages, adds the hours and days that are over, and writes the prices anew.
+- Before anything goes up, every number is held against the page it's from by a second way ([`src/check.js`](src/check.js)). If one is off, or a page doesn't answer, that set stays as it was.
+- No key is stored anywhere in this repository.
+- An hour can be missing in `by_hour`. The days are complete.
 
 To try it yourself, with Node.js 24 and nothing to install: `npm test`, then `npm run look`.
 
