@@ -13,12 +13,13 @@ concurrency:
 jobs:
   # Counts, checks and uploads. It may say who it is, and that is all: Hugging Face gives it a pass for an hour, for one set at a time.
   publish:
+    name: Count, check, upload
     if: github.repository == 'Meridian-15/mac-data' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
+      id-token: write # says to Hugging Face which run this is
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,12 +33,13 @@ jobs:
 
   # Brings this folder to what stands at Hugging Face, also when only one of the two sets was updated. It may write here and nowhere else.
   keep:
+    name: Keep a copy here
     needs: publish
     if: ${{ !cancelled() && github.repository == 'Meridian-15/mac-data' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # the new rows are committed here
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
