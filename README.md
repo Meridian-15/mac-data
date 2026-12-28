@@ -32,7 +32,7 @@ A sample of builds in public repositories, not GitHub's own number. The same cou
 | Mac mini | For a | Companies | Lowest | Middle | Highest |
 |---|---|---|---|---|---|
 | M6, 16 GB | month | 28 | US$79.51 | US$139.99 | US$240 |
-| M6, 16 GB | week | 10 | US$37.41 | US$60.30 | US$89 |
+| M6, 16 GB | week | 10 | US$37.41 | US$60.30 | US$99 |
 | M6, 16 GB | day | 10 | US$9.35 | US$15 | US$22 |
 | M4, 16 GB | month | 30 | US$85 | US$119 | US$165 |
 | M4, 16 GB | week | 8 | US$35.93 | US$49.50 | US$89 |
