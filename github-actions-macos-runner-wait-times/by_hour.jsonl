@@ -19,4 +19,5 @@
 {"hour_start_utc":"2026-12-28T03:00:00Z","chip":"Apple","builds":141,"mac_within_2_minutes":116,"mac_later":17,"no_mac":8,"pct_within_2_minutes":82.3,"pct_no_mac":5.7}
 {"hour_start_utc":"2026-12-28T04:00:00Z","chip":"Apple","builds":118,"mac_within_2_minutes":94,"mac_later":17,"no_mac":7,"pct_within_2_minutes":79.7,"pct_no_mac":5.9}
 {"hour_start_utc":"2026-12-28T05:00:00Z","chip":"Apple","builds":173,"mac_within_2_minutes":134,"mac_later":32,"no_mac":7,"pct_within_2_minutes":77.5,"pct_no_mac":4}
-{"hour_start_utc":"2026-12-28T06:00:00Z","chip":"Apple","builds":129,"mac_within_2_minutes":107,"mac_later":14,"no_mac":8,"pct_within_2_minutes":82.9,"pct_no_mac":6.2}
+{"hour_start_utc":"2026-12-28T06:00:00Z","chip":"Apple","builds":132,"mac_within_2_minutes":109,"mac_later":15,"no_mac":8,"pct_within_2_minutes":82.6,"pct_no_mac":6.1}
+{"hour_start_utc":"2026-12-28T07:00:00Z","chip":"Apple","builds":130,"mac_within_2_minutes":116,"mac_later":8,"no_mac":6,"pct_within_2_minutes":89.2,"pct_no_mac":4.6}
