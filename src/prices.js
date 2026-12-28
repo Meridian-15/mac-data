@@ -37,7 +37,7 @@ function split(kind) {
 /** Our own Mac, as our order list has it this minute. */
 export function oursNow(m) {
   const state = m.free ? 'now' : m.preorder && m.open.length ? 'pre-order' : m.open.length && m.comes ? 'later' : 'none'
-  return { state, from: state === 'pre-order' || state === 'later' ? m.comes?.slice(0, 10) ?? null : null, note: `This is us. Memory and disk: see the page.${m.open.length === 1 ? ` When checked, it could be ordered by the ${m.open[0]} only.` : ''}` }
+  return { state, from: state === 'pre-order' || state === 'later' ? m.comes?.slice(0, 10) ?? null : null, note: `This is us. ${m.disk ? `${m.disk} GB disk, ${m.diskFree} GB of it free. ` : ''}The renter is a standard user, without sudo, unless they ask for administrator rights.${m.open.length === 1 ? ` When checked, it could be ordered by the ${m.open[0]} only.` : ''}` }
 }
 
 export function rowsOf({ page, now, ours, ecb }) {
@@ -59,7 +59,7 @@ export function rowsOf({ page, now, ours, ecb }) {
         if (told.has('ours')) continue
         const m = must(ours.macs.find(x => x.model === 'small'), 'our own Mac'), own = oursNow(m)
         told.add('ours')
-        add({ company: co.name, machine: 'Mac mini', chip: m.chip, memory: null, place: co.place, day: m.day, week: m.week, month: m.month, currency: 'USD', state: own.state, from: own.from, many: m.free || null, tax: 'before tax', priced: looked, looked, url: 'https://roomier.dev/mac?from=huggingface', notes: [own.note] })
+        add({ company: co.name, machine: 'Mac mini', chip: m.chip, memory: m.memory ?? null, place: co.place, day: m.day, week: m.week, month: m.month, currency: 'USD', state: own.state, from: own.from, many: m.free || null, tax: 'before tax', priced: looked, looked, url: 'https://roomier.dev/mac?from=huggingface', notes: [own.note] })
         continue
       }
       if (memory === 16 && !disk) {

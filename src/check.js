@@ -42,7 +42,7 @@ export function prices({ rows, files }, { page, now, ours }, had) {
     chip = /^Mac mini (M\d+), 16 GB/.exec(part)?.[1]; if (!chip) continue
     for (const [, company, url, d, w, m] of part.matchAll(line)) {
       held++
-      const mine = rows.filter(x => x.company === company && x.chip === chip && (x.memory_gb === 16 || company === 'Roomier')), here = live.get(company)
+      const mine = rows.filter(x => x.company === company && x.chip === chip && x.memory_gb === 16), here = live.get(company)
       if (!mine.length) { wrong.push(`${company}, ${chip}, stands on the price page and not in the table`); continue }
       if (company === 'Roomier' || here?.kinds.some(k => k.name.startsWith(`${chip}, 16 GB`))) continue
       same(`${company}, ${chip}`, mine.map(x => [x.price_day, x.price_week, x.price_month, x.source_url]), [[sum(d), sum(w), sum(m), url]])
@@ -63,7 +63,7 @@ export function prices({ rows, files }, { page, now, ours }, had) {
     if (mine.length && c.kinds.length) same(`${c.name} has one`, mine.some(x => x.availability === 'now'), c.kinds.some(k => k.available && (k.day ?? k.week ?? k.month) !== null))
   }
   const us = rows.filter(x => x.company === 'Roomier'), m = ours.macs.find(x => x.model === 'small')
-  same('our own row', us.map(x => [x.price_day_usd, x.price_week_usd, x.price_month_usd, x.source_url, x.availability === 'now']), [[m.day, m.week, m.month, 'https://roomier.dev/mac?from=huggingface', m.free > 0]])
+  same('our own row', us.map(x => [x.memory_gb, x.price_day_usd, x.price_week_usd, x.price_month_usd, x.source_url, x.availability === 'now']), [[m.memory, m.day, m.week, m.month, 'https://roomier.dev/mac?from=huggingface', m.free > 0]])
   const firms = l => new Set(l.map(x => x.company)).size
   if (had.length && (rows.length < had.length * .8 || firms(rows) < firms(had) * .8)) wrong.push(`Far fewer than before: ${rows.length} rows of ${firms(rows)} companies, online are ${had.length} of ${firms(had)}`)
   if (new Set(rows.map(x => JSON.stringify(x))).size !== rows.length) wrong.push('a row stands twice')

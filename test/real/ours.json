@@ -1,1 +1,1 @@
-{"macs": [{"model": "small", "chip": "M6", "day": 15, "week": 59, "month": 139, "free": 0, "comes": "2026-12-30T23:00:00.000Z", "open": ["month"]}]}
+{"macs": [{"model": "small", "chip": "M6", "day": 15, "week": 59, "month": 139, "free": 0, "comes": "2026-12-30T23:00:00.000Z", "open": ["month"], "memory": 16, "disk": 245, "diskFree": 130}]}
