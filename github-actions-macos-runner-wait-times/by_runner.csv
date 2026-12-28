@@ -1,0 +1,7 @@
+counted_at,window_start_utc,runs_on,chip,builds,mac_within_2_minutes,mac_later,no_mac,pct_within_2_minutes,pct_no_mac,median_wait_seconds
+2026-12-28T08:30:43Z,2026-12-27T09:00:00Z,macos-26,Apple,823,658,120,45,80,5.5,3
+2026-12-28T08:30:43Z,2026-12-27T09:00:00Z,macos-latest,Apple,486,385,67,34,79.2,7,3
+2026-12-28T08:30:43Z,2026-12-27T09:00:00Z,macos-15,Apple,399,316,61,22,79.2,5.5,4
+2026-12-28T08:30:43Z,2026-12-27T09:00:00Z,xcode-27,Apple,261,187,56,18,71.6,6.9,12
+2026-12-28T08:30:43Z,2026-12-27T09:00:00Z,macos-15-intel,Intel,209,192,17,0,91.9,0,5
+2026-12-28T08:30:43Z,2026-12-27T09:00:00Z,macos-26-intel,Intel,144,124,20,0,86.1,0,6

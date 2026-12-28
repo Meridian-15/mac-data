@@ -1,0 +1,28 @@
+day_utc,chip,builds,mac_within_2_minutes,mac_later,no_mac,pct_within_2_minutes,pct_no_mac,counted,projects
+2026-12-01,Apple,21,18,3,0,85.7,0,looked up afterwards,86
+2026-12-02,Apple,29,24,5,0,82.8,0,looked up afterwards,86
+2026-12-03,Apple,32,26,5,1,81.3,3.1,looked up afterwards,86
+2026-12-04,Apple,38,31,5,2,81.6,5.3,looked up afterwards,86
+2026-12-05,Apple,27,26,1,0,96.3,0,looked up afterwards,86
+2026-12-06,Apple,38,38,0,0,100,0,looked up afterwards,86
+2026-12-07,Apple,33,26,5,2,78.8,6.1,looked up afterwards,86
+2026-12-08,Apple,32,27,4,1,84.4,3.1,looked up afterwards,86
+2026-12-09,Apple,27,23,3,1,85.2,3.7,looked up afterwards,86
+2026-12-10,Apple,29,25,3,1,86.2,3.4,looked up afterwards,86
+2026-12-11,Apple,33,28,5,0,84.8,0,looked up afterwards,86
+2026-12-12,Apple,35,34,1,0,97.1,0,looked up afterwards,86
+2026-12-13,Apple,44,36,7,1,81.8,2.3,looked up afterwards,86
+2026-12-14,Apple,36,28,6,2,77.8,5.6,looked up afterwards,86
+2026-12-15,Apple,39,35,2,2,89.7,5.1,looked up afterwards,86
+2026-12-16,Apple,32,28,2,2,87.5,6.3,looked up afterwards,86
+2026-12-17,Apple,48,41,3,4,85.4,8.3,looked up afterwards,86
+2026-12-18,Apple,60,51,7,2,85,3.3,looked up afterwards,86
+2026-12-19,Apple,52,50,2,0,96.2,0,looked up afterwards,86
+2026-12-20,Apple,51,48,3,0,94.1,0,looked up afterwards,86
+2026-12-21,Apple,62,47,10,5,75.8,8.1,looked up afterwards,86
+2026-12-22,Apple,59,39,10,10,66.1,16.9,looked up afterwards,86
+2026-12-23,Apple,69,44,9,16,63.8,23.2,looked up afterwards,86
+2026-12-24,Apple,67,45,10,12,67.2,17.9,looked up afterwards,86
+2026-12-25,Apple,71,45,15,11,63.4,15.5,looked up afterwards,86
+2026-12-26,Apple,1082,773,189,120,71.4,11.1,live,767
+2026-12-27,Apple,1549,1197,270,82,77.3,5.3,live,767
