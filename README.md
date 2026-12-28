@@ -1,13 +1,13 @@
-# How long do GitHub's Macs keep builds waiting, and what does it cost to rent one?
+# GitHub Actions macOS runner queue times and cloud Mac mini rental prices
 
-Two free data sets, counted anew every day. Everything is here as CSV and as JSON lines, and nothing needs a key.
+Two free open datasets, updated twice a day as CSV and JSONL, with no API key required. Track how often GitHub Actions macOS runner jobs get stuck queued across Apple silicon and Intel labels, and compare cloud Mac mini M4 and M6 rental prices across providers.
 
-| Data set | In this folder | At Hugging Face |
+| Dataset | In this repository | Hugging Face |
 |---|---|---|
-| How long GitHub Actions jobs wait for a macOS runner: by runner, by hour, by day | [`github-actions-macos-runner-wait-times`](github-actions-macos-runner-wait-times) | [with table view](https://huggingface.co/datasets/roomierdev/github-actions-macos-runner-wait-times) |
-| What it costs to rent a Mac mini in the cloud: company by company, by the day, week and month | [`cloud-mac-mini-rental-prices`](cloud-mac-mini-rental-prices) | [with table view](https://huggingface.co/datasets/roomierdev/cloud-mac-mini-rental-prices) |
+| GitHub Actions macOS runner queue wait times: by runner label, by hour, and by day | [`github-actions-macos-runner-wait-times`](github-actions-macos-runner-wait-times) | [table view](https://huggingface.co/datasets/roomierdev/github-actions-macos-runner-wait-times) |
+| Cloud Mac mini rental prices: provider by provider, by the day, week, and month | [`cloud-mac-mini-rental-prices`](cloud-mac-mini-rental-prices) | [table view](https://huggingface.co/datasets/roomierdev/cloud-mac-mini-rental-prices) |
 
-## How long does a GitHub Actions job wait for a macOS runner?
+## GitHub Actions macOS runner queue times (stuck queued jobs)
 
 <!-- waits -->
 **Usually seconds, sometimes much longer, and about one in 20 never gets a Mac.** From 09:00 UTC on 27 December 2026 to 08:30 UTC on 28 December 2026, we counted 2,322 builds in public repositories that asked GitHub for a Mac. 80% had one within two minutes, 15% waited longer, and 5% got none at all. The median wait was between 3 and 12 seconds, depending on the name in `runs-on`.
@@ -43,10 +43,19 @@ In US dollars. Each company counts once, with its lowest price for that Mac. Eve
 
 ## Load it
 
+In Python:
+
 ```python
 import pandas as pd
 waits = pd.read_csv("https://raw.githubusercontent.com/Meridian-15/mac-data/main/github-actions-macos-runner-wait-times/by_day.csv")
 prices = pd.read_csv("https://raw.githubusercontent.com/Meridian-15/mac-data/main/cloud-mac-mini-rental-prices/prices.csv")
+```
+
+Or from the shell:
+
+```sh
+curl -s https://raw.githubusercontent.com/Meridian-15/mac-data/main/github-actions-macos-runner-wait-times/by_runner.csv
+curl -s https://roomier.dev/mac/github-macos-runners.json   # live 5-minute queue snapshot
 ```
 
 What each column says, how we counted and what the numbers can't tell stands on the two pages at Hugging Face.
@@ -62,6 +71,6 @@ To try it yourself, with Node.js 24 and nothing to install: `npm test`, then `np
 
 ## Who made this
 
-We're Roomier, and we rent out Macs. By Meridian 15, Calgary. We stand in the price table as one row like the others. We're not affiliated with GitHub, Apple, Hugging Face or any other company in the table. Found a mistake? Open an issue, or write to hello@roomier.dev.
+Made by [Roomier](https://roomier.dev/mac/order?for=day&from=github) (Meridian 15 Ltd., Calgary, Canada). We rent whole Mac mini M6 machines and appear in the price table as one row alongside every other provider. Not affiliated with GitHub, Apple, Hugging Face, or any other provider listed. Found a mistake? Open an issue or write to hello@roomier.dev.
 
 The numbers are free to use under [CC BY 4.0](LICENSE): name "Roomier" and link to this page. The program is under the [MIT license](src/LICENSE).
