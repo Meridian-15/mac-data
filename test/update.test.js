@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { answerOf, mirror } from '../src/mirror.js'
-import { oursNow } from '../src/prices.js'
+import { oursNow, pageOf } from '../src/prices.js'
 import { run } from '../src/run.js'
 import { PAGES } from '../src/sources.js'
 import { AT, first, house, real, RUN, said, SETS } from './standin.js'
@@ -85,4 +85,14 @@ test('the run at GitHub: by the clock or by hand, never on a pull request, every
     for (const [, uses] of code.matchAll(/uses: (\S+)/g)) assert.match(uses, /^actions\/[\w-]+@[0-9a-f]{40}$/)
     if (name === 'test') assert.doesNotMatch(code, /: write/); else assert.deepEqual(code.match(/\S+: write/g), ['id-token: write', 'contents: write'])
   }
+})
+test('our own line may stand first and in bold, as the price page has it since 28 December', () => {
+  const old = real('prices.md'), line = /^\| \[Roomier\]\((\S+?)\) \(that's us\), Calgary, Canada \| (\S+) \| (\S+) \| (\S+) \| Yes \|$/m
+  assert.match(old, line)
+  assert.deepEqual(pageOf(old.replace(line, '| **[Roomier]($1)** (us), Calgary, Canada | **$2** | **$3** | **$4** | Yes |')), pageOf(old))
+})
+test('the small table at the top counts everybody but us', async () => {
+  const h = house(); await go(h)
+  const others = new Set(table(h, 'o/prices', 'prices').filter(x => x.company !== 'Roomier' && x.machine === 'Mac mini' && x.chip === 'M6' && x.memory_gb === 16 && x.price_month_usd !== null).map(x => x.company)).size
+  assert.match(h.sets['o/prices'].files['README.md'], new RegExp(`\\| M6, 16 GB \\| month \\| ${others} \\|`)); assert.match(h.sets['o/prices'].files['README.md'], /is without ours/)
 })

@@ -12,7 +12,7 @@ const money = cell => { const m = /^\s*(US\$|€|£)([\d,.]+)/.exec(cell); retur
 export function pageOf(md) {
   const read = must(/on each company's own page on (\w+ \d+, \d{4})/.exec(md), 'the day of the price page')[1], on = new Date(`${read} UTC`).toISOString().slice(0, 10), rows = []
   for (const [, chip, lines] of md.matchAll(/## Mac mini (M\d+), 16 GB\n\n([\s\S]*?)\n\n/g)) for (const line of lines.split('\n').slice(2)) {
-    const [first, d, w, m, had] = line.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim()), [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/^\s*(\(that's us\))?,?\s*/, '')
+    const [first, d, w, m, had] = line.replaceAll('**', '').trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim()), [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/^\s*(\((?:that's )?us\))?,?\s*/, '')
     rows.push({ company, chip, url, place: LAND[place] ?? (place || null), currency: must(money(m)[1], `the month at ${company}`), day: money(d)[0], week: money(w)[0], month: money(m)[0], state: must(STATE[had], `"${had}" at ${company}`), abroad: /in the US (US\$[\d.,]*\d)/.exec(m)?.[1] })
   }
   must(rows.length, 'the two tables of 16 GB')
@@ -88,7 +88,7 @@ export function rowsOf({ page, now, ours, ecb }) {
 
 export function card(repo, rows, { page, now }) {
   const { on } = pageOf(page), today = now.last_checked_at.slice(0, 10), firms = new Set(rows.map(x => x.company))
-  const each = (chip, term, memory = 16) => { const best = {}; for (const x of rows) { const v = x[`price_${term}_usd`]; if (x.machine === 'Mac mini' && x.chip === chip && x.memory_gb === memory && v !== null) best[x.company] = Math.min(v, best[x.company] ?? Infinity) } return Object.values(best) }
+  const each = (chip, term, memory = 16) => { const best = {}; for (const x of rows) { const v = x[`price_${term}_usd`]; if (x.company !== 'Roomier' && x.machine === 'Mac mini' && x.chip === chip && x.memory_gb === memory && v !== null) best[x.company] = Math.min(v, best[x.company] ?? Infinity) } return Object.values(best) }
   const line = (chip, term) => { const l = each(chip, term); return `| ${chip}, 16 GB | ${term} | ${l.length} | ${usd(Math.min(...l))} | ${usd(middle(l))} | ${usd(Math.max(...l))} |` }, round = l => usd(Math.round(middle(l)))
   const m6 = each('M6', 'month'), m4 = each('M4', 'month'), d6 = each('M6', 'day'), who = what => new Set(rows.filter(what).map(x => x.company)), some = term => who(x => x[`price_${term}_usd`] !== null).size
   const low = (term, what = () => true) => rows.filter(x => x[`price_${term}_usd`] !== null && what(x)).reduce((a, b) => b[`price_${term}_usd`] < a[`price_${term}_usd`] ? b : a), free = x => x.availability === 'now'
@@ -181,7 +181,7 @@ One row is one Mac at one company. An empty cell means that the page we read doe
 - A program reads ${reads} of the companies every ten minutes, the last time at ${clock(now.last_checked_at)}. It only reads pages that let programs in. Another ${firms.size - reads - 1} were read on ${inWords(on)}.
 - We never ordered or signed in anywhere.
 - Euros, pounds and Czech crowns are converted at the European Central Bank's rates of ${inWords(now.us_dollar_rates.day)}.
-- Nobody pays to be in here. We rent out Macs ourselves and are in it as one row, like everybody else. The middle prices above are without ours.
+- Nobody pays to be in here. We rent out Macs ourselves and are in it as one row, like everybody else. The small table at the top is without ours.
 
 ## What it can't tell
 
