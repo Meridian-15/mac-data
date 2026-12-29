@@ -26,3 +26,4 @@ day_utc,chip,builds,mac_within_2_minutes,mac_later,no_mac,pct_within_2_minutes,p
 2026-12-25,Apple,71,45,15,11,63.4,15.5,looked up afterwards,86
 2026-12-26,Apple,1082,773,189,120,71.4,11.1,live,767
 2026-12-27,Apple,1554,1199,273,82,77.2,5.3,live,767
+2026-12-28,Apple,3430,2653,468,309,77.3,9,live,767

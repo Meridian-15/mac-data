@@ -10,16 +10,16 @@ Two free open datasets, updated twice a day as CSV and JSONL, with no API key re
 ## GitHub Actions macOS runner queue times (stuck queued jobs)
 
 <!-- waits -->
-**Usually seconds, sometimes much longer, and about one in 20 never gets a Mac.** From 09:00 UTC on 27 December 2026 to 08:30 UTC on 28 December 2026, we counted 2,322 builds in public repositories that asked GitHub for a Mac. 80% had one within two minutes, 15% waited longer, and 5% got none at all. The median wait was between 3 and 12 seconds, depending on the name in `runs-on`.
+**Usually seconds, sometimes much longer, and about one in 11 never gets a Mac.** From 10:00 UTC on 28 December 2026 to 09:55 UTC on 29 December 2026, we counted 3,785 builds in public repositories that asked GitHub for a Mac. 76% had one within two minutes, 15% waited longer, and 9% got none at all. The median wait was between 3 and 11 seconds, depending on the name in `runs-on`.
 
 | `runs-on` | Chip | Builds | Mac within 2 minutes | Waited longer | Got none | Median wait |
 |---|---|---|---|---|---|---|
-| `macos-26` | Apple | 823 | 80% | 120 | 45 | 3 s |
-| `macos-latest` | Apple | 486 | 79% | 67 | 34 | 3 s |
-| `macos-15` | Apple | 399 | 79% | 61 | 22 | 4 s |
-| `xcode-27` | Apple | 261 | 72% | 56 | 18 | 12 s |
-| `macos-15-intel` | Intel | 209 | 92% | 17 | 0 | 5 s |
-| `macos-26-intel` | Intel | 144 | 86% | 20 | 0 | 6 s |
+| `macos-26` | Apple | 1155 | 79% | 149 | 98 | 3 s |
+| `macos-latest` | Apple | 936 | 76% | 129 | 96 | 3 s |
+| `macos-15` | Apple | 846 | 73% | 114 | 112 | 4 s |
+| `xcode-27` | Apple | 368 | 68% | 77 | 42 | 11 s |
+| `macos-15-intel` | Intel | 249 | 80% | 41 | 9 | 5 s |
+| `macos-26-intel` | Intel | 231 | 81% | 45 | 0 | 7 s |
 <!-- /waits -->
 
 A sample of builds in public repositories, not GitHub's own number. The same count, new every five minutes, with free ways out when your build is stuck: [Does GitHub have a Mac for you right now?](https://roomier.dev/mac/github-macos-runners?from=github)
