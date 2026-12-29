@@ -11,8 +11,10 @@ const money = cell => { const m = /^\s*(US\$|€|£)([\d,.]+)/.exec(cell); retur
 
 export function pageOf(md) {
   const read = must(/on each company's own page on (\w+ \d+, \d{4})/.exec(md), 'the day of the price page')[1], on = new Date(`${read} UTC`).toISOString().slice(0, 10), rows = []
-  for (const [, chip, lines] of md.matchAll(/## Mac mini (M\d+), 16 GB\n\n([\s\S]*?)\n\n/g)) for (const line of lines.split('\n').slice(2)) {
-    const [first, d, w, m, had] = line.replaceAll('**', '').trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim()), [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/^\s*(\((?:that's )?us\))?,?\s*/, '')
+  for (const [, chip, lines] of md.matchAll(/## Mac mini (M\d+), 16 GB[^\n]*\n\n([\s\S]*?)\n\n/g)) for (const line of lines.split('\n').slice(2)) {
+    // Our newer Mac stands in the table of the older chip too, for whoever looks for that one. It is counted once, under its own chip.
+    if (/\bthe newer M\d+/.test(line)) continue
+    const [first, d, w, m, had] = line.replaceAll('**', '').trim().replace(/^\||\|$/g, '').split('|').map((x, i) => i ? x.replace(/\[(.+?)\]\(.+?\)/g, '$1').trim() : x.trim()), [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/,\s*\[.*$/, '').replace(/^\s*(\((?:that's )?us\))?,?\s*/, '')
     rows.push({ company, chip, url, place: LAND[place] ?? (place || null), currency: must(money(m)[1], `the month at ${company}`), day: money(d)[0], week: money(w)[0], month: money(m)[0], state: must(STATE[had], `"${had}" at ${company}`), abroad: /in the US (US\$[\d.,]*\d)/.exec(m)?.[1] })
   }
   must(rows.length, 'the two tables of 16 GB')

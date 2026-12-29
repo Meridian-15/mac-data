@@ -36,11 +36,13 @@ export function waits({ rows, files }, { r, md }, had) {
 }
 
 export function prices({ rows, files }, { page, now, ours }, had) {
-  const { wrong, same } = list(), live = new Map(now.companies.map(c => [c.name, c])), line = /^\| \[(.+?)\]\((.+?)\)[^|]*\|([^|]*)\|([^|]*)\|([^|]*)\|[^|]*\|$/gm, sum = t => { const m = /(?:US\$|€|£)([\d.,]*\d)/.exec(t); return m ? Number(m[1].replaceAll(',', '')) : null }
+  const { wrong, same } = list(), live = new Map(now.companies.map(c => [c.name, c])), sum = t => { const m = /(?:US\$|€|£)([\d.,]*\d)/.exec(t); return m ? Number(m[1].replaceAll(',', '')) : null }
   let chip, held = 0
   for (const part of page.split('\n## ')) {
     chip = /^Mac mini (M\d+), 16 GB/.exec(part)?.[1]; if (!chip) continue
-    for (const [, company, url, d, w, m] of part.matchAll(line)) {
+    for (const line of part.split('\n').filter(l => /^\| (\*\*)?\[/.test(l) && !/\bthe newer M\d+/.test(l))) {
+      // Cell by cell: a table may get another column, and a price a link of its own.
+      const [first, ...cells] = line.replaceAll('**', '').split('|').slice(1, -1), [, company, url] = /^\s*\[(.+?)\]\((.+?)\)/.exec(first), [d, w, m] = cells.map(x => x.replace(/\[(.+?)\]\(.+?\)/g, '$1'))
       held++
       const mine = rows.filter(x => x.company === company && x.chip === chip && x.memory_gb === 16), here = live.get(company)
       if (!mine.length) { wrong.push(`${company}, ${chip}, stands on the price page and not in the table`); continue }
