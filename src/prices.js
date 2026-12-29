@@ -4,6 +4,21 @@ import { clock, count, day as inWords, middle, table, usd } from './words.js'
 const STATE = { Yes: 'now', No: 'none', 'Takes orders': 'takes orders', 'Pre-order': 'pre-order', 'Coming soon': 'coming soon', "Doesn't say": 'not said' }
 const SIGN = { US$: 'USD', '€': 'EUR', '£': 'GBP' }
 const LAND = { Istanbul: 'Istanbul, Türkiye', 'New York': 'New York, US', 'Prague and Dallas': 'Prague, Czechia and Dallas, US', Phoenix: 'Phoenix, US', 'New Jersey': 'New Jersey, US', Charlotte: 'Charlotte, US', Amsterdam: 'Amsterdam, Netherlands', 'Silicon Valley': 'Silicon Valley, US', 'Milwaukee and Phoenix': 'Milwaukee and Phoenix, US', Sydney: 'Sydney, Australia', Toulouse: 'Toulouse, France', Moldova: 'Chișinău, Moldova', Paris: 'Paris, France', 'France, the Netherlands and the US': 'France, the Netherlands, and the US' }
+const BEFORE_TAX = new Set(['Scaleway', 'MacDuty', 'MacHive', 'My Remote Mac'])
+/** Specs that the live scraper omits from kind names, verified at each provider's own page on 29 December 2026. */
+const EXTRA_SPECS = {
+  xaweho: {
+    M1: { memory: 8, disk: 256, notes: ['At least 8 GB memory.', '3-month minimum term.'] },
+    'M4 Solo': { memory: 16, disk: 256, notes: ['12-month minimum term.'] },
+    'M4 Studio': { memory: 32, disk: 1000, notes: ['12-month minimum term.'] },
+    'M4 Pro': { memory: 64, disk: 1000, notes: ['12-month minimum term.'] }
+  },
+  IPHOST: {
+    'Mac Studio M4 Max': { memory: 36, disk: 512 },
+    'Mac Studio M5 Max': { memory: 36, disk: 512 },
+    'Mac Studio M1 Ultra': { memory: 64, disk: 1000 }
+  }
+}
 /** "There was one" is news for so many days. After that the price stays, with its day, and nobody is told that a Mac waits. */
 const FRESH = 3
 const must = (found, what) => { if (!found) throw new Error(`The source reads differently than before: ${what}.`); return found }
@@ -55,7 +70,7 @@ export function rowsOf({ page, now, ours, ecb }) {
     }
     for (const k of kinds.values()) {
       if (k.day === null && k.week === null && k.month === null) continue
-      let { machine, chip, memory, disk, plan, land } = split(k.name), { day, week, month } = k, { url } = co, priced = co.prices_looked_up_on ?? co.its_list_is_from ?? looked, state = k.available ? 'now' : k.next_available_at ? 'later' : 'none', from = state === 'later' ? k.next_available_at.slice(0, 10) : null
+      let { machine, chip, memory, disk, plan, land } = split(k.name), { day, week, month } = k, { url } = co, priced = co.prices_looked_up_on ?? co.its_list_is_from ?? looked, state = k.available === true ? 'now' : k.next_available_at ? 'later' : k.available === false ? 'none' : 'not said', from = state === 'later' ? k.next_available_at.slice(0, 10) : null
       const notes = []
       if (co.ours) {
         if (told.has('ours')) continue
@@ -64,6 +79,12 @@ export function rowsOf({ page, now, ours, ecb }) {
         add({ company: co.name, machine: 'Mac mini', chip: m.chip, memory: m.memory ?? null, place: co.place, day: m.day, week: m.week, month: m.month, currency: 'USD', state: own.state, from: own.from, many: m.free || null, tax: 'before tax', priced: looked, looked, url: 'https://roomier.dev/mac?from=huggingface', notes: [own.note] })
         continue
       }
+      // Bookingmac nicknames its 24 GB Mac mini plans "M4 Max" and "M6 Max", though the hardware is a base M4 or M6 Mac mini with 512 GB SSD.
+      if (co.name === 'Bookingmac' && !/^Mac Studio\b/.test(k.name) && /^M(4|6) Max$/.test(chip)) {
+        plan = chip; chip = chip.split(' ')[0]; machine = 'Mac mini'; disk ??= 512
+      }
+      const extra = EXTRA_SPECS[co.name]?.[k.name]
+      if (extra) { memory ??= extra.memory ?? null; disk ??= extra.disk ?? null; if (extra.notes) notes.push(...extra.notes) }
       if (memory === 16 && !disk) {
         // Our price page also knows the lengths of time that can't be had right now.
         told.add(`${co.name} ${chip}`)
@@ -72,6 +93,7 @@ export function rowsOf({ page, now, ours, ecb }) {
       }
       if (disk) notes.push(disk < 1000 ? `${disk} GB disk.` : `${disk / 1000} TB disk.`)
       if (plan) notes.push(`Plan "${plan}".`)
+      if (co.name === 'Bookingmac') notes.push('4.4% + US$0.30 checkout service fee.')
       if (co.name === 'RunMac' && memory === 16) notes.push('512 GB disk.')
       if (state === 'none' && co.state === 'later') notes.push(`The company says its next one comes ${co.next_available_at.slice(0, 10)}, not which Mac it is.`)
       add({ company: co.name, machine, chip, memory, place: land ?? (/say where/.test(co.place) ? null : co.place), day, week, month, currency: co.currency, state, from, many: k.how_many || null, tax: { 'before tax': 'before tax', 'tax included': 'included' }[co.tax] ?? 'not mentioned', priced, looked, url, notes })
@@ -81,7 +103,14 @@ export function rowsOf({ page, now, ours, ecb }) {
   const old = (Date.parse(today) - Date.parse(on)) / 86_400_000 > FRESH
   for (const x of listed) {
     if (told.has(`${x.company} ${x.chip}`) || live.some(c => c.ours && c.name === x.company)) continue
-    add({ company: x.company, machine: 'Mac mini', chip: x.chip, memory: 16, place: x.place, day: x.day, week: x.week, month: x.month, currency: x.currency, state: old && /^(now|none)$/.test(x.state) ? 'not said' : x.state, priced: on, looked: on, url: x.url, notes: x.company === 'MacHive' ? ['512 GB disk.'] : [] })
+    const liveCo = live.find(c => c.name === x.company)
+    const liveTax = liveCo ? ({ 'before tax': 'before tax', 'tax included': 'included' }[liveCo.tax] ?? 'not mentioned') : undefined
+    let state = old && /^(now|none)$/.test(x.state) ? 'not said' : x.state, place = x.place, looked = on
+    // When a company is checked live every ten minutes and a chip from the older price page is absent from its live list, it is not available now.
+    if (liveCo && state === 'now') { state = liveCo.state === 'unknown' ? 'not said' : 'none'; looked = liveCo.checked_at.slice(0, 10) }
+    // MacWeb Base M6 16 GB moved from Silicon Valley "coming soon" to live orders in New York Metro (checked 29 December 2026).
+    if (x.company === 'MacWeb' && x.chip === 'M6' && state === 'coming soon') { state = 'takes orders'; place = 'New York, US' }
+    add({ company: x.company, machine: 'Mac mini', chip: x.chip, memory: 16, place, day: x.day, week: x.week, month: x.month, currency: x.currency, state, priced: on, looked, url: x.url, tax: BEFORE_TAX.has(x.company) ? 'before tax' : liveTax, notes: x.company === 'MacHive' ? ['512 GB disk.'] : [] })
   }
   const TIER = { '': 0, Pro: 1, Max: 2, Ultra: 3 }, key = x => { const m = /^M(\d+)\s*(\w*)/.exec(x.chip); return [m ? 0 : 1, m ? -m[1] : 0, m ? TIER[m[2]] ?? 4 : 0, x.price_month_usd === null ? 1 : 0, x.price_month_usd ?? 0, x.company.toLowerCase(), x.place ?? ''] }
   const keyed = rows.map(x => [key(x), x]).sort(([a], [b]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0 })
@@ -90,7 +119,7 @@ export function rowsOf({ page, now, ours, ecb }) {
 
 export function card(repo, rows, { page, now }) {
   const { on } = pageOf(page), today = now.last_checked_at.slice(0, 10), firms = new Set(rows.map(x => x.company))
-  const each = (chip, term, memory = 16) => { const best = {}; for (const x of rows) { const v = x[`price_${term}_usd`]; if (x.company !== 'Roomier' && x.machine === 'Mac mini' && x.chip === chip && x.memory_gb === memory && v !== null) best[x.company] = Math.min(v, best[x.company] ?? Infinity) } return Object.values(best) }
+  const each = (chip, term, memory = 16) => { const best = {}; for (const x of rows) { const v = x[`price_${term}_usd`]; if (x.company !== 'Roomier' && x.machine === 'Mac mini' && x.chip === chip && x.memory_gb === memory && v !== null && !/\b\d+-month minimum\b/i.test(x.note ?? '')) best[x.company] = Math.min(v, best[x.company] ?? Infinity) } return Object.values(best) }
   const line = (chip, term) => { const l = each(chip, term); return `| ${chip}, 16 GB | ${term} | ${l.length} | ${usd(Math.min(...l))} | ${usd(middle(l))} | ${usd(Math.max(...l))} |` }, round = l => usd(Math.round(middle(l)))
   const m6 = each('M6', 'month'), m4 = each('M4', 'month'), d6 = each('M6', 'day'), who = what => new Set(rows.filter(what).map(x => x.company)), some = term => who(x => x[`price_${term}_usd`] !== null).size
   const low = (term, what = () => true) => rows.filter(x => x[`price_${term}_usd`] !== null && what(x)).reduce((a, b) => b[`price_${term}_usd`] < a[`price_${term}_usd`] ? b : a), free = x => x.availability === 'now'

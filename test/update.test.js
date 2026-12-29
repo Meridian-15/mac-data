@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { answerOf, mirror } from '../src/mirror.js'
-import { oursNow, pageOf } from '../src/prices.js'
+import { oursNow, pageOf, rowsOf as priceRows } from '../src/prices.js'
 import { run } from '../src/run.js'
 import { PAGES } from '../src/sources.js'
+import { rowsOf as waitRows } from '../src/waits.js'
 import { AT, first, house, real, RUN, said, SETS } from './standin.js'
 
 const go = (h, more = {}, at = AT) => run(at, { env: RUN, ask: h.ask, rest: async () => {}, sets: SETS, ...more })
@@ -93,6 +94,45 @@ test('our own line may stand first and in bold, as the price page has it since 2
 })
 test('the small table at the top counts everybody but us', async () => {
   const h = house(); await go(h)
-  const others = new Set(table(h, 'o/prices', 'prices').filter(x => x.company !== 'Roomier' && x.machine === 'Mac mini' && x.chip === 'M6' && x.memory_gb === 16 && x.price_month_usd !== null).map(x => x.company)).size
+  const others = new Set(table(h, 'o/prices', 'prices').filter(x => x.company !== 'Roomier' && x.machine === 'Mac mini' && x.chip === 'M6' && x.memory_gb === 16 && x.price_month_usd !== null && !/\b\d+-month minimum\b/i.test(x.note ?? '')).map(x => x.company)).size
   assert.match(h.sets['o/prices'].files['README.md'], new RegExp(`\\| M6, 16 GB \\| month \\| ${others} \\|`)); assert.match(h.sets['o/prices'].files['README.md'], /is without ours/)
+})
+test('provider corrections: Bookingmac 24 GB minis, xaweho memory and minimum terms, IPHOST Studios, MacWeb M6, and four pre-tax hosts', () => {
+  const p = said(), rows = priceRows({ page: p[PAGES.page], now: JSON.parse(p[PAGES.now]), ours: JSON.parse(p[PAGES.ours]), ecb: p[PAGES.ecb] })
+  const b6 = rows.find(x => x.company === 'Bookingmac' && x.chip === 'M6' && x.memory_gb === 24)
+  const b4 = rows.find(x => x.company === 'Bookingmac' && x.chip === 'M4' && x.memory_gb === 24)
+  assert.equal(b6?.machine, 'Mac mini'); assert.match(b6?.note ?? '', /Plan "M6 Max".*4\.4% \+ US\$0\.30/)
+  assert.equal(b4?.machine, 'Mac mini'); assert.match(b4?.note ?? '', /Plan "M4 Max".*4\.4% \+ US\$0\.30/)
+  const xaw = Object.fromEntries(rows.filter(x => x.company === 'xaweho').map(x => [`${x.chip}:${x.memory_gb}`, x.note]))
+  assert.match(xaw['M1:8'] ?? '', /3-month minimum term/); assert.match(xaw['M4:16'] ?? '', /12-month minimum term/); assert.match(xaw['M4:32'] ?? '', /12-month minimum term/); assert.match(xaw['M4 Pro:64'] ?? '', /12-month minimum term/)
+  const iph = Object.fromEntries(rows.filter(x => x.company === 'IPHOST' && x.machine === 'Mac Studio').map(x => [x.chip, x.memory_gb]))
+  assert.deepEqual(iph, { 'M4 Max': 36, 'M5 Max': 36, 'M1 Ultra': 64 })
+  const mw6 = rows.find(x => x.company === 'MacWeb' && x.chip === 'M6')
+  assert.deepEqual([mw6?.availability, mw6?.place], ['takes orders', 'New York, US'])
+  for (const name of ['Scaleway', 'MacDuty', 'MacHive', 'My Remote Mac']) {
+    for (const r of rows.filter(x => x.company === name)) assert.equal(r.tax, 'before tax', `${name} should be before tax`)
+  }
+  assert.deepEqual(rows.filter(x => x.memory_gb === null), [])
+})
+test('live unknown stock and unlisted older chips do not block the price update', async () => {
+  const p = said(), now = JSON.parse(p[PAGES.now])
+  const juuz = now.companies.find(c => c.name === 'JUUZ')
+  juuz.kinds = juuz.kinds.filter(k => k.name.startsWith('M6'))
+  juuz.from_us_dollars.month = Math.round(139 / 1 * 1.0695 * 100) / 100
+  const login = now.companies.find(c => c.name === 'LoginMini')
+  login.state = 'unknown'; for (const k of login.kinds) k.available = null
+  p[PAGES.now] = JSON.stringify(now)
+  const h = house(p), { faults } = await go(h)
+  assert.deepEqual(faults, [])
+  const out = table(h, 'o/prices', 'prices')
+  assert.equal(out.find(x => x.company === 'JUUZ' && x.chip === 'M4' && x.memory_gb === 16)?.availability, 'none')
+  assert.equal(out.find(x => x.company === 'LoginMini' && x.chip === 'M4')?.availability, 'not said')
+})
+test('a second run on the same UTC day appends a fresh by_runner snapshot', () => {
+  const r1 = JSON.parse(real('runners.json')), firstRun = waitRows(r1, { by_runner: [], by_hour: [], by_day: [] })
+  const sameRun = waitRows(r1, firstRun)
+  assert.equal(sameRun.by_runner.length, firstRun.by_runner.length)
+  const r2 = { ...r1, counted_at: new Date(Date.parse(r1.counted_at) + 12 * 3_600_000).toISOString() }
+  const secondRun = waitRows(r2, firstRun)
+  assert.equal(secondRun.by_runner.length, firstRun.by_runner.length * 2)
 })

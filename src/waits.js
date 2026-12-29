@@ -8,13 +8,13 @@ const counts = x => { const [a, b, c] = [x.within_2_minutes, x.later, x.none], n
 /** What is new stands in the place of what was there under the same key, because an hour or a day still gets late builds. What the page has forgotten stays. */
 const merge = (had, now, key) => [...new Map([...had, ...now].map(r => [key(r), r])).values()].sort((a, b) => key(a) < key(b) ? -1 : 1)
 
-/** `had`: the rows of the set as it is online. The names in runs-on are written down once a day, by the first run of that day that goes well. */
+/** `had`: the rows of the set as it is online. Each run with a newer `counted_at` appends its 24-hour runner snapshot. */
 export function rowsOf(r, had) {
-  const at = Date.parse(r.counted_at), start = Math.floor(at / HOUR) * HOUR - 23 * HOUR, today = r.counted_at.slice(0, 10), over = (from, long) => at - Date.parse(from) >= long + HOUR
-  const names = r.by_name_last_24_hours.map(x => ({ counted_at: utc(at), window_start_utc: utc(start), runs_on: x.runs_on, chip: x.runs_on.endsWith('-intel') ? 'Intel' : 'Apple', ...counts(x), median_wait_seconds: x.half_waited_seconds }))
+  const at = Date.parse(r.counted_at), start = Math.floor(at / HOUR) * HOUR - 23 * HOUR, stamp = utc(at), over = (from, long) => at - Date.parse(from) >= long + HOUR
+  const names = r.by_name_last_24_hours.map(x => ({ counted_at: stamp, window_start_utc: utc(start), runs_on: x.runs_on, chip: x.runs_on.endsWith('-intel') ? 'Intel' : 'Apple', ...counts(x), median_wait_seconds: x.half_waited_seconds }))
   const hours = r.apple_chip_by_hour.filter(x => over(x.from, HOUR) && x.within_2_minutes + x.later + x.none).map(x => ({ hour_start_utc: utc(x.from), chip: 'Apple', ...counts(x) }))
   const days = r.apple_chip_by_day.filter(x => over(x.from, 24 * HOUR) && x.within_2_minutes + x.later + x.none).map(x => { const d = x.from.slice(0, 10), live = d >= LIVE_SINCE; return { day_utc: d, chip: 'Apple', ...counts(x), counted: live ? 'live' : 'looked up afterwards', projects: live ? had.by_day.find(y => y.day_utc === d)?.projects ?? r.projects_looked_at : PROJECTS_BEFORE } })
-  return { by_runner: had.by_runner.some(x => x.counted_at.slice(0, 10) === today) ? had.by_runner : [...had.by_runner, ...names], by_hour: merge(had.by_hour, hours, x => x.hour_start_utc), by_day: merge(had.by_day, days, x => x.day_utc) }
+  return { by_runner: had.by_runner.some(x => x.counted_at === stamp) ? had.by_runner : [...had.by_runner, ...names], by_hour: merge(had.by_hour, hours, x => x.hour_start_utc), by_day: merge(had.by_day, days, x => x.day_utc) }
 }
 
 const sum = rows => ['builds', 'mac_within_2_minutes', 'mac_later', 'no_mac'].map(k => rows.reduce((n, x) => n + x[k], 0))

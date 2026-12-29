@@ -57,7 +57,7 @@ export function prices({ rows, files }, { page, now, ours }, had) {
     const mine = rows.filter(x => x.company === c.name)
     if (c.ours) continue
     for (const t of ['day', 'week', 'month']) {
-      if (c.from_us_dollars[t] === null || !mine.length) continue
+      if (c.state === 'unknown' || c.from_us_dollars[t] === null || !mine.length) continue
       const free = c.kinds.some(k => k.available && k[t] !== null), pool = mine.filter(x => x[`price_${t}_usd`] !== null && (!free || x.availability === 'now')).map(x => x[`price_${t}_usd`])
       same(`${c.name}, lowest ${t} in dollars`, Math.min(...pool), c.from_us_dollars[t])
     }
