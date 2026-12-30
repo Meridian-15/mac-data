@@ -44,14 +44,14 @@ In US dollars. Each company counts once, with its lowest price for that Mac. Eve
 
 ## Cloud Mac hosts compared: refunds, ID checks, Xcode, admin rights
 
-42 cloud Mac hosts (41 other providers plus Roomier), verified directly on each company's public pages on December 29, 2026: [`cloud-mac-hosts/hosts.csv`](cloud-mac-hosts/hosts.csv) and [`cloud-mac-hosts/hosts.jsonl`](cloud-mac-hosts/hosts.jsonl). Every boolean column uses only `yes`, `no`, or `not stated`, paired with a verbatim quote, its exact source URL, and the check date. Roomier is one row in the list and is held to the same criteria: standard user by default (`admin_by_default` is `no`), no public IP, Calgary only, cards only, and 16 GB M6 only.
+42 cloud Mac hosts (41 other providers plus Roomier), verified directly on each company's public pages on December 30, 2026: [`cloud-mac-hosts/hosts.csv`](cloud-mac-hosts/hosts.csv) and [`cloud-mac-hosts/hosts.jsonl`](cloud-mac-hosts/hosts.jsonl). Every boolean column uses only `yes`, `no`, or `not stated`, paired with a verbatim quote, its exact source URL, and the check date. Roomier is one row in the list and is held to the same criteria: standard user by default (`admin_by_default` is `no`), no public IP, Calgary only, and 16 GB M6 only.
 
 | Column | What it explains |
 |---|---|
 | `host`, `host_url` | Provider name and main pricing or product page |
 | `kind` | `dedicated` (whole physical Mac), `per_minute` (metered cloud Mac sessions), or `dedicated_and_shared` |
 | `monthly_plan`, `pay_by_minute_or_hour` | `yes` or `no` for self-serve monthly plans and per-minute/hourly billing |
-| `refunds_unused_month_days` | `yes`, `no`, or `not stated`: whether leaving a monthly plan on any day automatically refunds unused days to your payment method |
+| `refunds_unused_month_days` | `yes`, `no`, or `not stated`: whether leaving a monthly plan early automatically refunds the difference to your card (on Roomier you pay only for the days you had it, capped at US$139/mo) |
 | `refund_policy` | Exact rule: `prorated_daily_to_card`, `no_refund`, `window_24h`, `window_3d`, `window_7d`, `window_14d`, `eu_consumer_14d_only`, `credit_only`, `case_by_case`, `pay_as_you_go`, or `not stated` |
 | `id_check_upfront`, `id_check_policy` | Whether an upfront identity check is stated before your first Mac (`yes`, `no`, `not stated`) and the policy (`required_upfront`, `phone_pin_required`, `conditional`, `none`, `not stated`) |
 | `rents_m6` | `yes`, `no`, or `not stated`: whether an M6 Mac mini is listed |
