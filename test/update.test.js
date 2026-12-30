@@ -56,6 +56,16 @@ test('the price page is a week old: its prices stay with their day, and nobody i
   const p = said(); p[PAGES.page] = p[PAGES.page].replace('December 27, 2026', 'December 20, 2026')
   const h = house(p); assert.deepEqual((await go(h)).faults, []); const x = table(h, 'o/prices', 'prices').find(x => x.company === 'MacDuty' && x.chip === 'M6'); assert.deepEqual([x.availability, x.price_checked_on], ['not said', '2026-12-20'])
 })
+test('the page says how many there are, or when the next one is free: read, and any other word is still a fault', async () => {
+  const p = said(), put = (from, to) => { const page = p[PAGES.page].replace(from, to); assert.notEqual(page, p[PAGES.page]); p[PAGES.page] = page }, cell = (name, had) => new RegExp(`(\\| \\[${name}\\][^\\n]*\\| )${had}( \\|)`)
+  put(cell('MacsSan', 'Yes'), '$1Yes, 9$2'); put(cell('MacDuty', 'Yes'), '$1Yes, 4$2')
+  const x = pageOf(p[PAGES.page]).rows, of = name => x.find(r => r.company === name && r.chip === 'M6')
+  assert.deepEqual([of('MacsSan').state, of('MacsSan').many, of('MacDuty').many], ['now', 9, 4])
+  const h = house(p); assert.deepEqual((await go(h)).faults, []); const row = table(h, 'o/prices', 'prices').find(r => r.company === 'MacDuty' && r.chip === 'M6'); assert.deepEqual([row.availability, row.how_many], ['now', 4])
+  put(cell('MacDuty', 'Yes, 4'), '$1No, its next Mac is free on Dec 30, 22:51 UTC$2'); assert.deepEqual([pageOf(p[PAGES.page]).rows.find(r => r.company === 'MacDuty' && r.chip === 'M6')].map(r => [r.state, r.many]), [['none', null]])
+  put(cell('MacDuty', 'No, its next[^|]*?'), '$1Built to order, 2 working days$2'); assert.equal(pageOf(p[PAGES.page]).rows.find(r => r.company === 'MacDuty' && r.chip === 'M6').state, 'takes orders')
+  put(cell('MacDuty', 'Built to order[^|]*?'), '$1Yes, perhaps$2'); assert.throws(() => pageOf(p[PAGES.page]), /"Yes, perhaps" at MacDuty/)
+})
 test('our own Mac: only what the order list says', () => {
   const m = JSON.parse(real('ours.json')).macs[0], all = ['day', 'week', 'month']
   assert.deepEqual([oursNow(m).state, oursNow(m).from], ['later', '2026-12-30']); assert.equal(oursNow({ ...m, free: 1, open: all }).state, 'now'); assert.equal(oursNow({ ...m, preorder: true, open: all }).state, 'pre-order'); assert.equal(oursNow({ ...m, open: [] }).state, 'none'); assert.doesNotMatch(oursNow({ ...m, open: all }).note, /only/)

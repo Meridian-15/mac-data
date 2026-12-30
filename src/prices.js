@@ -2,9 +2,11 @@ import { clock, count, day as inWords, middle, table, usd } from './words.js'
 
 /** What renting a Mac costs: one table and the card, from our price page, the list of who has one, our own order list and the rates of the European Central Bank. */
 const STATE = { Yes: 'now', No: 'none', 'Takes orders': 'takes orders', 'Pre-order': 'pre-order', 'Coming soon': 'coming soon', "Doesn't say": 'not said' }
+/** The page also says how many there are ("Yes, 7") when the next one is free ("No, its next Mac is free on ...") or how long it takes to build one ("Built to order, 2 working days"). The day of that is in the list of who has one, with its year. */
+const stateOf = cell => STATE[cell.replace(/^Yes, \d+$/, 'Yes').replace(/^No, its next Mac is free on .+$/, 'No').replace(/^Built to order(, .+)?$/, 'Takes orders')]
 const SIGN = { US$: 'USD', '€': 'EUR', '£': 'GBP' }
 const LAND = { Istanbul: 'Istanbul, Türkiye', 'New York': 'New York, US', 'Prague and Dallas': 'Prague, Czechia and Dallas, US', Phoenix: 'Phoenix, US', 'New Jersey': 'New Jersey, US', Charlotte: 'Charlotte, US', Amsterdam: 'Amsterdam, Netherlands', 'Silicon Valley': 'Silicon Valley, US', 'Milwaukee and Phoenix': 'Milwaukee and Phoenix, US', Sydney: 'Sydney, Australia', Toulouse: 'Toulouse, France', Moldova: 'Chișinău, Moldova', Paris: 'Paris, France', 'France, the Netherlands and the US': 'France, the Netherlands, and the US' }
-const BEFORE_TAX = new Set(['Scaleway', 'MacDuty', 'MacHive', 'My Remote Mac'])
+const BEFORE_TAX = new Set(['Scaleway', 'MacDuty', 'MacHive', 'My Remote Mac', 'Mac Mini Cloud'])
 /** Specs that the live scraper omits from kind names, verified at each provider's own page on 29 December 2026. */
 const EXTRA_SPECS = {
   xaweho: {
@@ -30,7 +32,7 @@ export function pageOf(md) {
     // Our newer Mac stands in the table of the older chip too, for whoever looks for that one. It is counted once, under its own chip.
     if (/\bthe newer M\d+/.test(line)) continue
     const [first, d, w, m, had] = line.replaceAll('**', '').trim().replace(/^\||\|$/g, '').split('|').map((x, i) => i ? x.replace(/\[(.+?)\]\(.+?\)/g, '$1').trim() : x.trim()), [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/,\s*\[.*$/, '').replace(/^\s*(\((?:that's )?us\))?,?\s*/, '')
-    rows.push({ company, chip, url, place: LAND[place] ?? (place || null), currency: must(money(m)[1], `the month at ${company}`), day: money(d)[0], week: money(w)[0], month: money(m)[0], state: must(STATE[had], `"${had}" at ${company}`), abroad: /in the US (US\$[\d.,]*\d)/.exec(m)?.[1] })
+    rows.push({ company, chip, url, place: LAND[place] ?? (place || null), currency: must(money(m)[1], `the month at ${company}`), day: money(d)[0], week: money(w)[0], month: money(m)[0], state: must(stateOf(had), `"${had}" at ${company}`), many: Number(/^Yes, (\d+)$/.exec(had)?.[1]) || null, abroad: /in the US (US\$[\d.,]*\d)/.exec(m)?.[1] })
   }
   must(rows.length, 'the two tables of 16 GB')
   return { on, rows }
@@ -110,7 +112,7 @@ export function rowsOf({ page, now, ours, ecb }) {
     if (liveCo && state === 'now') { state = liveCo.state === 'unknown' ? 'not said' : 'none'; looked = liveCo.checked_at.slice(0, 10) }
     // MacWeb Base M6 16 GB moved from Silicon Valley "coming soon" to live orders in New York Metro (checked 29 December 2026).
     if (x.company === 'MacWeb' && x.chip === 'M6' && state === 'coming soon') { state = 'takes orders'; place = 'New York, US' }
-    add({ company: x.company, machine: 'Mac mini', chip: x.chip, memory: 16, place, day: x.day, week: x.week, month: x.month, currency: x.currency, state, priced: on, looked, url: x.url, tax: BEFORE_TAX.has(x.company) ? 'before tax' : liveTax, notes: x.company === 'MacHive' ? ['512 GB disk.'] : [] })
+    add({ company: x.company, machine: 'Mac mini', chip: x.chip, memory: 16, place, day: x.day, week: x.week, month: x.month, currency: x.currency, state, many: state === 'now' ? x.many : null, priced: on, looked, url: x.url, tax: BEFORE_TAX.has(x.company) ? 'before tax' : liveTax, notes: x.company === 'MacHive' ? ['512 GB disk.'] : [] })
   }
   const TIER = { '': 0, Pro: 1, Max: 2, Ultra: 3 }, key = x => { const m = /^M(\d+)\s*(\w*)/.exec(x.chip); return [m ? 0 : 1, m ? -m[1] : 0, m ? TIER[m[2]] ?? 4 : 0, x.price_month_usd === null ? 1 : 0, x.price_month_usd ?? 0, x.company.toLowerCase(), x.place ?? ''] }
   const keyed = rows.map(x => [key(x), x]).sort(([a], [b]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0 })
