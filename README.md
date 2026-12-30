@@ -1,12 +1,12 @@
 # GitHub Actions macOS runner queue times, cloud Mac mini rental prices, and cloud Mac hosts compared
 
-Three free open datasets as CSV and JSONL, with no API key required. Track how often GitHub Actions macOS runner jobs get stuck queued across Apple silicon and Intel labels, compare cloud Mac mini M4 and M6 rental prices across providers, and check 44 cloud Mac hosts on refunds, ID checks, preinstalled Xcode, browser desktops, non-renewing days, and admin rights.
+Three free open datasets as CSV and JSONL, with no API key required. Track how often GitHub Actions macOS runner jobs get stuck queued across Apple silicon and Intel labels, compare cloud Mac mini M4 and M6 rental prices across providers, and check 46 cloud Mac hosts on refunds, ID checks, preinstalled Xcode, browser desktops, non-renewing days, and admin rights.
 
 | Dataset | In this repository | Hugging Face |
 |---|---|---|
 | GitHub Actions macOS runner queue wait times: by runner label, by hour, and by day | [`github-actions-macos-runner-wait-times`](github-actions-macos-runner-wait-times) | [table view](https://huggingface.co/datasets/roomierdev/github-actions-macos-runner-wait-times) |
 | Cloud Mac mini rental prices: provider by provider, by the day, week, and month | [`cloud-mac-mini-rental-prices`](cloud-mac-mini-rental-prices) | [table view](https://huggingface.co/datasets/roomierdev/cloud-mac-mini-rental-prices) |
-| Cloud Mac hosts compared: 44 hosts on refunds, ID checks, Xcode, browser desktops, and admin rights | [`cloud-mac-hosts`](cloud-mac-hosts) | |
+| Cloud Mac hosts compared: 46 hosts on refunds, ID checks, Xcode, browser desktops, and admin rights | [`cloud-mac-hosts`](cloud-mac-hosts) | |
 
 ## GitHub Actions macOS runner queue times (stuck queued jobs)
 
@@ -44,7 +44,7 @@ In US dollars. Each company counts once, with its lowest price for that Mac. Eve
 
 ## Cloud Mac hosts compared: refunds, ID checks, Xcode, admin rights
 
-44 cloud Mac hosts (43 other providers plus Roomier), verified directly on each company's public pages on December 30, 2026: [`cloud-mac-hosts/hosts.csv`](cloud-mac-hosts/hosts.csv) and [`cloud-mac-hosts/hosts.jsonl`](cloud-mac-hosts/hosts.jsonl). Every boolean column uses only `yes`, `no`, or `not stated`, paired with a verbatim quote, its exact source URL, and the check date. Roomier is one row in the list and is held to the same criteria: standard user by default (`admin_by_default` is `no`), no public IP, Calgary only, and 16 GB M6 only.
+46 cloud Mac hosts (45 other providers plus Roomier), verified directly on each company's public pages on December 30, 2026: [`cloud-mac-hosts/hosts.csv`](cloud-mac-hosts/hosts.csv) and [`cloud-mac-hosts/hosts.jsonl`](cloud-mac-hosts/hosts.jsonl). Every boolean column uses only `yes`, `no`, or `not stated`, paired with a verbatim quote, its exact source URL, and the check date. Roomier is one row in the list and is held to the same criteria: standard user by default (`admin_by_default` is `no`), no public IP, Calgary only, and 16 GB M6 only.
 
 | Column | What it explains |
 |---|---|

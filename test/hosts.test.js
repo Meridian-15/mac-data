@@ -22,7 +22,7 @@ const REFUND_POLICIES = new Set([
 const ID_POLICIES = new Set(['required_upfront', 'phone_pin_required', 'conditional', 'none', 'not stated'])
 
 test('hosts.csv and hosts.jsonl match row-for-row and stay sorted alphabetically', () => {
-  assert.equal(rows.length, 44)
+  assert.equal(rows.length, 46)
   assert.equal(read('cloud-mac-hosts/hosts.csv'), csv(rows))
   assert.equal(read('cloud-mac-hosts/hosts.jsonl'), jsonl(rows))
   const names = rows.map(r => r.host)

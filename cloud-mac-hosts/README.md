@@ -1,6 +1,6 @@
 # Cloud Mac hosts compared: refunds, ID checks, Xcode, admin rights
 
-Public comparison of 44 cloud Mac hosts (43 other providers plus Roomier), checked directly on each company's own public pages on December 30, 2026.
+Public comparison of 46 cloud Mac hosts (45 other providers plus Roomier), checked directly on each company's own public pages on December 30, 2026.
 
 - CSV: [`hosts.csv`](hosts.csv)
 - JSON Lines: [`hosts.jsonl`](hosts.jsonl)
@@ -17,14 +17,14 @@ hosts = pd.read_csv("https://raw.githubusercontent.com/Meridian-15/mac-data/main
 curl -s https://raw.githubusercontent.com/Meridian-15/mac-data/main/cloud-mac-hosts/hosts.jsonl
 ```
 
-## Summary (44 hosts, checked December 30, 2026)
+## Summary (46 hosts, checked December 30, 2026)
 
-- **Leave a monthly plan early and pay only for the days you had it:** 3 of 44. Roomier refunds your card (US$15 a day, capped at US$59 a week and US$139 a month, so from day 16 nothing comes back). MacYun charges 1/30 of the month for each day and refunds the way you paid (Alipay, USDT or account balance, no cards). iHomeMac charges 1/30 for each day plus US$15. Six hosts offer a short first-order money-back window (24 hours to 14 days), five note 14-day EU consumer statutory withdrawal only, one gives non-withdrawable account credit only (Virtualized), three review requests case by case, four bill pay-as-you-go without a monthly plan, and four do not state a refund rule on public pages.
-- **ID check stated up front before your first Mac:** 2 of 44 (Scaleway for M4 and M2-L; RunMac). One requires a PIN by phone or SMS (Amazon EC2 Mac). Eight more reserve conditional ID or KYC checks if an order is flagged. Two explicitly state no ID check (IPHOST, Roomier); 31 do not mention one.
-- **Xcode preinstalled from minute 1:** 11 of 44 (7 of those explicitly state the iOS Simulator is preinstalled too: MacBox, macOS Cloud, MacRun, Macswarm, My Remote Mac, NoMac, Roomier). Eleven state you install Xcode yourself or install it on request after start; 22 do not state clearly.
-- **Full macOS desktop in a browser (no client install):** 16 of 44 (including web-based KVM consoles and MacinCloud's Web Portal).
-- **Non-renewing single-day or week option:** 14 of 44 (10 by default, 4 opt-in at checkout or via a 24-hour auto-delete toggle).
-- **Administrator (`sudo`) rights on the whole physical Mac by default:** 36 of 44. Roomier is marked `no` here: it gives a standard user by default (administrator rights are available on request when ordering, same price, with less memory).
+- **Leave a monthly plan early and pay only for the days you had it:** 3 of 46. Roomier refunds your card (US$15 a day, capped at US$59 a week and US$139 a month, so from day 16 nothing comes back). MacYun charges 1/30 of the month for each day and refunds the way you paid (Alipay, USDT or account balance, no cards). iHomeMac charges 1/30 for each day plus US$15. Eight hosts offer a short first-order money-back window (24 hours to 14 days), five note 14-day EU consumer statutory withdrawal only, one gives non-withdrawable account credit only (Virtualized), three review requests case by case, four bill pay-as-you-go without a monthly plan, and four do not state a refund rule on public pages.
+- **ID check stated up front before your first Mac:** 2 of 46 (Scaleway for M4 and M2-L; RunMac). One requires a PIN by phone or SMS (Amazon EC2 Mac). Eight more reserve conditional ID or KYC checks if an order is flagged. Two explicitly state no ID check (IPHOST, Roomier); 33 do not mention one.
+- **Xcode preinstalled from minute 1:** 12 of 46 (8 of those explicitly state the iOS Simulator is preinstalled too: MacBox, MacBuildCloud, macOS Cloud, MacRun, Macswarm, My Remote Mac, NoMac, Roomier). Twelve state you install Xcode yourself or get it on request; 22 do not state clearly.
+- **Full macOS desktop in a browser (no client install):** 16 of 46 (including web-based KVM consoles and MacinCloud's Web Portal).
+- **Non-renewing single-day or week option:** 14 of 46 (10 by default, 4 opt-in at checkout or via a 24-hour auto-delete toggle).
+- **Administrator (`sudo`) rights on the whole physical Mac by default:** 37 of 46. Roomier is marked `no` here: it gives a standard user by default (administrator rights are available on request when ordering, same price, with less memory).
 
 ## Columns
 
@@ -55,7 +55,7 @@ One row per host, sorted alphabetically. Every boolean column uses only `yes`, `
 
 ## Disclosure and corrections
 
-Roomier (Meridian 15 Ltd., Calgary, Canada) maintains this dataset and is one of the 44 hosts in the table. Our own row is judged by the same rules as every other host: standard user by default (`admin_by_default` is `no`), no public IP or open port 22, Calgary only, and 16 GB M6 only.
+Roomier (Meridian 15 Ltd., Calgary, Canada) maintains this dataset and is one of the 46 hosts in the table. Our own row is judged by the same rules as every other host: standard user by default (`admin_by_default` is `no`), no public IP or open port 22, Calgary only, and 16 GB M6 only.
 
 Found an error, an outdated policy, or a host we missed? [Open an issue](https://github.com/Meridian-15/mac-data/issues) or email hello@roomier.dev with the link to the page that shows the change.
 
