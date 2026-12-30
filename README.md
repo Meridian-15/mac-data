@@ -1,12 +1,12 @@
 # GitHub Actions macOS runner queue times, cloud Mac mini rental prices, and cloud Mac hosts compared
 
-Three free open datasets as CSV and JSONL, with no API key required. Track how often GitHub Actions macOS runner jobs get stuck queued across Apple silicon and Intel labels, compare cloud Mac mini M4 and M6 rental prices across providers, and check 42 cloud Mac hosts on refunds, ID checks, preinstalled Xcode, browser desktops, non-renewing days, and admin rights.
+Three free open datasets as CSV and JSONL, with no API key required. Track how often GitHub Actions macOS runner jobs get stuck queued across Apple silicon and Intel labels, compare cloud Mac mini M4 and M6 rental prices across providers, and check 44 cloud Mac hosts on refunds, ID checks, preinstalled Xcode, browser desktops, non-renewing days, and admin rights.
 
 | Dataset | In this repository | Hugging Face |
 |---|---|---|
 | GitHub Actions macOS runner queue wait times: by runner label, by hour, and by day | [`github-actions-macos-runner-wait-times`](github-actions-macos-runner-wait-times) | [table view](https://huggingface.co/datasets/roomierdev/github-actions-macos-runner-wait-times) |
 | Cloud Mac mini rental prices: provider by provider, by the day, week, and month | [`cloud-mac-mini-rental-prices`](cloud-mac-mini-rental-prices) | [table view](https://huggingface.co/datasets/roomierdev/cloud-mac-mini-rental-prices) |
-| Cloud Mac hosts compared: 42 hosts on refunds, ID checks, Xcode, browser desktops, and admin rights | [`cloud-mac-hosts`](cloud-mac-hosts) | |
+| Cloud Mac hosts compared: 44 hosts on refunds, ID checks, Xcode, browser desktops, and admin rights | [`cloud-mac-hosts`](cloud-mac-hosts) | |
 
 ## GitHub Actions macOS runner queue times (stuck queued jobs)
 
@@ -44,15 +44,15 @@ In US dollars. Each company counts once, with its lowest price for that Mac. Eve
 
 ## Cloud Mac hosts compared: refunds, ID checks, Xcode, admin rights
 
-42 cloud Mac hosts (41 other providers plus Roomier), verified directly on each company's public pages on December 30, 2026: [`cloud-mac-hosts/hosts.csv`](cloud-mac-hosts/hosts.csv) and [`cloud-mac-hosts/hosts.jsonl`](cloud-mac-hosts/hosts.jsonl). Every boolean column uses only `yes`, `no`, or `not stated`, paired with a verbatim quote, its exact source URL, and the check date. Roomier is one row in the list and is held to the same criteria: standard user by default (`admin_by_default` is `no`), no public IP, Calgary only, and 16 GB M6 only.
+44 cloud Mac hosts (43 other providers plus Roomier), verified directly on each company's public pages on December 30, 2026: [`cloud-mac-hosts/hosts.csv`](cloud-mac-hosts/hosts.csv) and [`cloud-mac-hosts/hosts.jsonl`](cloud-mac-hosts/hosts.jsonl). Every boolean column uses only `yes`, `no`, or `not stated`, paired with a verbatim quote, its exact source URL, and the check date. Roomier is one row in the list and is held to the same criteria: standard user by default (`admin_by_default` is `no`), no public IP, Calgary only, and 16 GB M6 only.
 
 | Column | What it explains |
 |---|---|
 | `host`, `host_url` | Provider name and main pricing or product page |
 | `kind` | `dedicated` (whole physical Mac), `per_minute` (metered cloud Mac sessions), or `dedicated_and_shared` |
 | `monthly_plan`, `pay_by_minute_or_hour` | `yes` or `no` for self-serve monthly plans and per-minute/hourly billing |
-| `refunds_unused_month_days` | `yes`, `no`, or `not stated`: whether leaving a monthly plan early automatically refunds the difference to your card (on Roomier you pay only for the days you had it, capped at US$139/mo) |
-| `refund_policy` | Exact rule: `prorated_daily_to_card`, `no_refund`, `window_24h`, `window_3d`, `window_7d`, `window_14d`, `eu_consumer_14d_only`, `credit_only`, `case_by_case`, `pay_as_you_go`, or `not stated` |
+| `refunds_unused_month_days` | `yes`, `no`, or `not stated`: whether leaving a monthly plan early refunds the difference to every customer, to a card or the way you paid (on Roomier you pay only for the days you had it, capped at US$139/mo) |
+| `refund_policy` | Exact rule: `prorated_daily_to_card`, `prorated_daily`, `no_refund`, `window_24h`, `window_3d`, `window_7d`, `window_14d`, `eu_consumer_14d_only`, `credit_only`, `case_by_case`, `pay_as_you_go`, or `not stated` |
 | `id_check_upfront`, `id_check_policy` | Whether an upfront identity check is stated before your first Mac (`yes`, `no`, `not stated`) and the policy (`required_upfront`, `phone_pin_required`, `conditional`, `none`, `not stated`) |
 | `rents_m6` | `yes`, `no`, or `not stated`: whether an M6 Mac mini is listed |
 | `xcode_preinstalled`, `ios_simulator_preinstalled` | `yes`, `no`, or `not stated`: whether Xcode and the iOS Simulator are ready from minute 1 |

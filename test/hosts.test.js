@@ -16,13 +16,13 @@ const YN = new Set(['yes', 'no'])
 const YNS = new Set(['yes', 'no', 'not stated'])
 const KINDS = new Set(['dedicated', 'per_minute', 'dedicated_and_shared'])
 const REFUND_POLICIES = new Set([
-  'prorated_daily_to_card', 'no_refund', 'window_24h', 'window_3d', 'window_7d',
+  'prorated_daily_to_card', 'prorated_daily', 'no_refund', 'window_24h', 'window_3d', 'window_7d',
   'window_14d', 'eu_consumer_14d_only', 'credit_only', 'case_by_case', 'pay_as_you_go', 'not stated'
 ])
 const ID_POLICIES = new Set(['required_upfront', 'phone_pin_required', 'conditional', 'none', 'not stated'])
 
 test('hosts.csv and hosts.jsonl match row-for-row and stay sorted alphabetically', () => {
-  assert.equal(rows.length, 42)
+  assert.equal(rows.length, 44)
   assert.equal(read('cloud-mac-hosts/hosts.csv'), csv(rows))
   assert.equal(read('cloud-mac-hosts/hosts.jsonl'), jsonl(rows))
   const names = rows.map(r => r.host)
