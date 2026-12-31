@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: main # a run can wait for hours, and then starts from what is newest and not from what was
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.24.0
@@ -44,14 +45,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true # the push below needs it
+          ref: main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.24.0
           package-manager-cache: false
-      - run: node mirror.mjs
-      - name: Commit what is new
+      - name: Fetch, and commit what is new
         run: |
-          git add --all
-          if git diff --cached --quiet; then echo "Nothing is new."; exit 0; fi
-          git -c user.name=Roomier -c user.email=hello@roomier.dev commit --quiet -m "Numbers of $(date -u '+%Y-%m-%d %H:%M') UTC"
-          git push
+          for try in 1 2 3; do
+            node mirror.mjs
+            git add --all
+            if git diff --cached --quiet; then echo "Nothing is new."; exit 0; fi
+            git -c user.name=Roomier -c user.email=hello@roomier.dev commit --quiet -m "Numbers of $(date -u '+%Y-%m-%d %H:%M') UTC"
+            if git push; then exit 0; fi
+            echo "Somebody else was quicker: once more, from what is newest."
+            git fetch --quiet origin main
+            git reset --hard --quiet FETCH_HEAD
+          done
+          exit 1
