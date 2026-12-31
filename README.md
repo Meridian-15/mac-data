@@ -11,16 +11,16 @@ Three free open datasets as CSV and JSONL, with no API key required. Track how o
 ## GitHub Actions macOS runner queue times (stuck queued jobs)
 
 <!-- waits -->
-**Usually seconds, sometimes much longer, and about one in 20 never gets a Mac.** From 09:00 UTC on 30 December 2026 to 08:10 UTC on 31 December 2026, we counted 3,626 builds in public repositories that asked GitHub for a Mac. 80% had one within two minutes, 15% waited longer, and 5% got none at all. The median wait was between 3 and 8 seconds, depending on the name in `runs-on`.
+**Usually seconds, sometimes much longer, and about one in 21 never gets a Mac.** From 10:00 UTC on 30 December 2026 to 09:45 UTC on 31 December 2026, we counted 3,702 builds in public repositories that asked GitHub for a Mac. 81% had one within two minutes, 14% waited longer, and 5% got none at all. The median wait was between 3 and 8 seconds, depending on the name in `runs-on`.
 
 | `runs-on` | Chip | Builds | Mac within 2 minutes | Waited longer | Got none | Median wait |
 |---|---|---|---|---|---|---|
-| `macos-26` | Apple | 1182 | 81% | 170 | 51 | 3 s |
-| `macos-latest` | Apple | 858 | 82% | 108 | 43 | 3 s |
-| `macos-15` | Apple | 770 | 77% | 106 | 68 | 3 s |
-| `xcode-27` | Apple | 388 | 72% | 89 | 19 | 8 s |
-| `macos-15-intel` | Intel | 239 | 91% | 19 | 2 | 4 s |
-| `macos-26-intel` | Intel | 189 | 82% | 34 | 0 | 6 s |
+| `macos-26` | Apple | 1229 | 82% | 173 | 49 | 3 s |
+| `macos-latest` | Apple | 857 | 83% | 109 | 40 | 3 s |
+| `macos-15` | Apple | 792 | 78% | 110 | 65 | 3 s |
+| `xcode-27` | Apple | 396 | 73% | 90 | 18 | 8 s |
+| `macos-15-intel` | Intel | 238 | 91% | 19 | 2 | 4 s |
+| `macos-26-intel` | Intel | 190 | 82% | 34 | 0 | 6 s |
 <!-- /waits -->
 
 A sample of builds in public repositories, not GitHub's own number. The same count, new every five minutes, with free ways out when your build is stuck: [Does GitHub have a Mac for you right now?](https://roomier.dev/mac/github-macos-runners?from=github)
@@ -28,7 +28,7 @@ A sample of builds in public repositories, not GitHub's own number. The same cou
 ## How much does it cost to rent a Mac mini in the cloud?
 
 <!-- prices -->
-**About US$119 a month for an M4 with 16 GB, and about US$139 for an M6 with 16 GB.** Those are the prices in the middle, from 35 and 33 companies. For a single day of an M6, expect US$9.35 to US$22. The table has 216 prices from 45 companies, each with the address of the page it's from.
+**About US$119 a month for an M4 with 16 GB, and about US$139 for an M6 with 16 GB.** Those are the prices in the middle, from 35 and 33 companies. For a single day of an M6, expect US$9.35 to US$22. The table has 213 prices from 45 companies, each with the address of the page it's from.
 
 | Mac mini | For a | Companies | Lowest | Middle | Highest |
 |---|---|---|---|---|---|
