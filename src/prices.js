@@ -56,7 +56,7 @@ function split(kind) {
 /** Our own Mac, as our order list has it this minute. */
 export function oursNow(m) {
   const state = m.free ? 'now' : m.preorder && m.open.length ? 'pre-order' : m.open.length && m.comes ? 'later' : 'none'
-  return { state, from: state === 'pre-order' || state === 'later' ? m.comes?.slice(0, 10) ?? null : null, note: `This is us. ${m.disk ? `${m.disk} GB disk, ${m.diskFree} GB of it free. ` : ''}The renter is a standard user, without sudo, unless they ask for administrator rights.${m.open.length === 1 ? ` When checked, it could be ordered by the ${m.open[0]} only.` : ''}` }
+  return { state, from: state === 'pre-order' || state === 'later' ? m.comes?.slice(0, 10) ?? null : null, note: `This is us. ${m.disk ? `${m.disk} GB disk, ${m.diskFree} GB of it free. ` : ''}Tax is added in the US and Canada, and everywhere else it is in the price. The renter is a standard user, without sudo, unless they ask for administrator rights.${m.open.length === 1 ? ` When checked, it could be ordered by the ${m.open[0]} only.` : ''}` }
 }
 
 export function rowsOf({ page, now, ours, ecb }) {
