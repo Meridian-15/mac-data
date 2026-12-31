@@ -71,9 +71,10 @@ IPHOST,Mac Studio,M5 Max,36,"Chișinău, Moldova",297.89,,,none,,,297.89,,,USD,b
 MacMetro,Mac Studio,M5 Max,36,"New York, US",329,,,none,,,329,,,USD,not mentioned,2026-12-31,2026-12-31,https://macmetro.com/,
 UnifiedRack,,M5 Max,36,US,329,,30,none,,,329,,30,USD,before tax,2026-12-31,2026-12-31,https://unifiedrack.com/pricing,
 Bookingmac,Mac Studio,M5 Max,36,,400,,,none,,,400,,,USD,not mentioned,2026-12-31,2026-12-31,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",475.81,179.09,37.09,later,2027-01-01,,449,169,35,EUR,before tax,2026-12-31,2026-12-31,https://macrental.eu/availability,
-MacRental,Mac Studio,M5 Max,128,"Prague, Czechia",687.75,253.27,51.93,now,,3,649,239,49,EUR,before tax,2026-12-31,2026-12-31,https://macrental.eu/availability,
+MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",475.81,,,later,2027-01-01,,449,,,EUR,before tax,2026-12-31,2026-12-31,https://macrental.eu/availability,
+MacRental,Mac Studio,M5 Max,128,"Prague, Czechia",687.75,253.27,51.93,now,,4,649,239,49,EUR,before tax,2026-12-31,2026-12-31,https://macrental.eu/availability,
 JUUZ,Mac Studio,M5 Max,128,"Amsterdam, Netherlands",952.67,,,now,,1,899,,,EUR,before tax,2026-12-31,2026-12-31,https://juuz.com/cloud/,
+MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",,179.09,37.09,now,,1,,169,35,EUR,before tax,2026-12-31,2026-12-31,https://macrental.eu/availability,
 Bookingmac,Mac Studio,M5 Ultra,96,,685,,,none,,,685,,,USD,not mentioned,2026-12-31,2026-12-31,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 MacRental,Mac Studio,M5 Ultra,256,"Prague, Czechia",1217.6,454.61,94.31,now,,4,1149,429,89,EUR,before tax,2026-12-31,2026-12-31,https://macrental.eu/availability,
 xaweho,Mac mini,M4,16,Germany,83.72,,,none,,,79,,,EUR,included,2026-12-31,2026-12-31,https://xaweho.de/en/apple-nas/mac-mini/,"12-month minimum term. 256 GB disk. Plan ""M4 Solo""."
@@ -102,7 +103,7 @@ RentAMac,Mac mini,M4,16,,119,59,19,not said,,,119,59,19,USD,not recorded,2026-12
 HostMyApple,Mac mini,M4,16,,119.99,,,takes orders,,,119.99,,,USD,not recorded,2026-12-30,2026-12-30,https://www.hostmyapple.com/dedicated-mac-hosting,
 Macly,Mac mini,M4,16,,119.99,49.99,14.99,takes orders,,,119.99,49.99,14.99,USD,not recorded,2026-12-30,2026-12-30,https://macly.io/pricing,
 OakHost,Mac mini,M4,16,Germany,121.87,,,none,,,115,,,EUR,before tax,2026-12-31,2026-12-31,https://www.oakhost.com/mac-mini-hosting,
-JUUZ,Mac mini,M4,16,"Amsterdam, Netherlands",126.1,,,now,,1,119,,,EUR,before tax,2026-12-31,2026-12-31,https://juuz.com/cloud/,
+JUUZ,Mac mini,M4,16,"Amsterdam, Netherlands",126.1,,,none,,,119,,,EUR,before tax,2026-12-30,2026-12-30,https://juuz.com/cloud/,
 IPHOST,Mac mini,M4,16,"Chișinău, Moldova",127.06,,,now,,,127.06,,,USD,before tax,2026-12-31,2026-12-31,https://iphost.online/buy-apple-mac-dedicated-servers,
 MacWeb,Mac mini,M4,16,"Silicon Valley, US",129,,,coming soon,,,129,,,USD,not recorded,2026-12-30,2026-12-30,https://macweb.com/macmini,
 RunMac,Mac mini,M4,16,"Sydney, Australia",129,65,15,none,,,129,65,15,USD,before tax,2026-12-31,2026-12-31,https://runmac.dev/,512 GB disk.
@@ -158,7 +159,7 @@ JUUZ,Mac mini,M2,8,"Amsterdam, Netherlands",94.31,,,now,,2,89,,,EUR,before tax,2
 Mac mini Vault,Mac mini,M2,24,"Milwaukee and Phoenix, US",94.99,,,none,,,94.99,,,USD,not mentioned,2026-12-31,2026-12-31,https://www.macminivault.com/dedicated-mac-mini/,
 HostMyServers,Mac mini,M2,16,France,96.43,,,none,,,91,,,EUR,before tax,2026-12-31,2026-12-31,https://www.hostmyservers.fr/en/dedicated-servers/mac-mini,
 JustMac,Mac mini,M2,16,Australia,99,45,13,none,,,99,45,13,USD,not mentioned,2026-12-31,2026-12-31,https://justmac.app/en/prices,
-OakHost,Mac mini,M2,16,Germany,100.67,,,now,,,95,,,EUR,before tax,2026-12-31,2026-12-31,https://www.oakhost.com/mac-mini-hosting,
+OakHost,Mac mini,M2,16,Germany,100.67,,,none,,,95,,,EUR,before tax,2026-12-31,2026-12-31,https://www.oakhost.com/mac-mini-hosting,
 FeldHost,Mac mini,M2,16,"Prague, Czechia",109.57,,,none,,,2532,,,CZK,before tax,2026-12-31,2026-12-31,https://www.feldhost.cz/apple-mac-mini?language=english,
 JUUZ,Mac mini,M2,16,"Amsterdam, Netherlands",115.51,,,now,,1,109,,,EUR,before tax,2026-12-31,2026-12-31,https://juuz.com/cloud/,
 IPHOST,Mac mini,M2,16,"Chișinău, Moldova",116.38,,,none,,,116.38,,,USD,before tax,2026-12-31,2026-12-31,https://iphost.online/buy-apple-mac-dedicated-servers,
