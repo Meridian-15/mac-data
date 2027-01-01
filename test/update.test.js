@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { prices as checkPrices } from '../src/check.js'
 import { answerOf, mirror } from '../src/mirror.js'
 import { oursNow, pageOf, rowsOf as priceRows } from '../src/prices.js'
 import { run } from '../src/run.js'
@@ -101,6 +102,31 @@ test('our own line may stand first and in bold, as the price page has it since 2
   const old = real('prices.md'), line = /^\| \[Roomier\]\((\S+?)\) \(that's us\), Calgary, Canada \| (\S+) \| (\S+) \| (\S+) \| Yes \|$/m
   assert.match(old, line)
   assert.deepEqual(pageOf(old.replace(line, '| **[Roomier]($1)** (us), Calgary, Canada | **$2** | **$3** | **$4** | Yes |')), pageOf(old))
+})
+test('the January comparison separates the M4 price check, inventory and exchange rate dates', () => {
+  const p = said()
+  p[PAGES.page] = p[PAGES.page]
+    .replace(/^These are .+/, 'Bookingmac and Scaleway rates checked January 1, 2027.\nThe comparison uses public rates and availability from December 30, 2026, with Scaleway’s January 1 rates.')
+    .replace(/\(that's us\), Calgary, Canada (.+) Yes \|/, '(publisher), Calgary, Canada $1 **<!--live ours-->Takes orders<!--/live-->** |')
+    .replace(/€5\.28 .+? \|  \| €149 \(US\$159\)/, '€6 (US$6.42), [was €5.28](https://www.scaleway.com/) |  | €169 (US$181), was €149')
+  const own = pageOf(p[PAGES.page]).rows.find(r => r.company === 'Roomier')
+  assert.deepEqual([own.place, own.state], ['Calgary, Canada', 'takes orders'])
+  const now = JSON.parse(p[PAGES.now])
+  now.companies = now.companies.filter(c => c.currency === 'USD')
+  now.us_dollar_rates.day = '2026-12-31'
+  const ecb = '<Cube time="2026-12-31"><Cube currency="USD" rate="1.0585"/><Cube currency="GBP" rate="0.833"/></Cube>' + p[PAGES.ecb]
+  const from = { page: p[PAGES.page] + "\nEuros and pounds are converted at the European Central Bank's rate from December 24.", now, ours: JSON.parse(p[PAGES.ours]), ecb }
+  const rows = priceRows(from), sc = rows.find(r => r.company === 'Scaleway')
+  assert.deepEqual([sc.price_day, sc.price_month, sc.price_checked_on, sc.availability_checked_on], [6, 169, '2027-01-01', '2026-12-30'])
+  assert.equal(rows.find(r => r.company === 'MacDuty' && r.chip === 'M6').price_checked_on, '2026-12-30')
+  const check = () => checkPrices({ rows, files: { 'README.md': '' } }, from, [])
+  assert.equal(sc.price_month_usd, 178.89)
+  assert.deepEqual(check(), [])
+  sc.price_month_usd = 181
+  assert.match(check().join(), /Scaleway, M4, in dollars/)
+  sc.price_month_usd = 178.89
+  from.page = from.page.replace('US$181', 'US$170')
+  assert.match(check().join(), /Scaleway, M4, guide estimate/)
 })
 test('the small table at the top counts everybody but us', async () => {
   const h = house(); await go(h)

@@ -1,3 +1,5 @@
+import { ratesOf } from './prices.js'
+
 /**
  * Holds what was made against the sources by another way than it was made: the waiting times against the page people read, the prices against the lines of the price page and against the dollars our list worked out by itself.
  * Gives every fault in words. One is enough, and nothing goes up.
@@ -35,8 +37,16 @@ export function waits({ rows, files }, { r, md }, had) {
   return wrong
 }
 
-export function prices({ rows, files }, { page, now, ours }, had) {
+export function prices({ rows, files }, { page, now, ours, ecb }, had) {
   const { wrong, same } = list(), live = new Map(now.companies.map(c => [c.name, c])), sum = t => { const m = /(?:US\$|€|£)([\d.,]*\d)/.exec(t); return m ? Number(m[1].replaceAll(',', '')) : null }
+  // The guide quotes a dated exchange rate. The export uses the latest one.
+  const day = now.us_dollar_rates.day, latest = ratesOf(ecb, day), stamp = /European Central Bank['’]s rate from (\w+) (\d+)/.exec(page)
+  let printed = latest
+  if (stamp) {
+    const md = String(MONTH.indexOf(stamp[1]) + 1).padStart(2, '0') + '-' + stamp[2].padStart(2, '0')
+    const year = Number(day.slice(0, 4)) - (md > day.slice(5) ? 1 : 0)
+    printed = ratesOf(ecb, `${year}-${md}`)
+  }
   let chip, held = 0
   for (const part of page.split('\n## ')) {
     chip = /^Mac mini (M\d+), 16 GB/.exec(part)?.[1]; if (!chip) continue
@@ -49,7 +59,12 @@ export function prices({ rows, files }, { page, now, ours }, had) {
       if (company === 'Roomier' || here?.kinds.some(k => k.name.startsWith(`${chip}, 16 GB`))) continue
       same(`${company}, ${chip}`, mine.map(x => [x.price_day, x.price_week, x.price_month, x.source_url]), [[sum(d), sum(w), sum(m), url]])
       const about = /\(US\$([\d.]+)\)/.exec(m)?.[1]
-      if (about) same(`${company}, ${chip}, in dollars`, Math.abs(mine[0].price_month_usd - Number(about)) <= 1.5 || mine[0].price_month_usd, true)
+      if (about) {
+        const currency = m.includes('€') ? 'EUR' : 'GBP'
+        const dollars = rates => sum(m) * rates.USD / rates[currency]
+        same(`${company}, ${chip}, in dollars`, mine[0].price_month_usd, Math.round(dollars(latest) * 100) / 100)
+        same(`${company}, ${chip}, guide estimate`, Math.abs(dollars(printed) - Number(about)) <= 1.5 || Number(about), true)
+      }
     }
   }
   if (held < 40) wrong.push(`Only ${held} lines of the price page could be read`)

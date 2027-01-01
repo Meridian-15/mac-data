@@ -27,12 +27,16 @@ const must = (found, what) => { if (!found) throw new Error(`The source reads di
 const money = cell => { const m = /^\s*(US\$|€|£)([\d,.]+)/.exec(cell); return m ? [Number(m[2].replaceAll(',', '')), SIGN[m[1]]] : [null, null] }
 
 export function pageOf(md) {
-  const read = must(/on each company's own page on (\w+ \d+, \d{4})/.exec(md), 'the day of the price page')[1], on = new Date(`${read} UTC`).toISOString().slice(0, 10), rows = []
+  const date = text => new Date(`${text} UTC`).toISOString().slice(0, 10)
+  const on = date(must(/(?:on each company's own page on|public rates and availability from) (\w+ \d+, \d{4})/.exec(md), 'the day of the price page')[1]), rows = []
+  const m4Check = /Bookingmac and Scaleway rates checked (\w+ \d+, \d{4})/.exec(md)?.[1]
   for (const [, chip, lines] of md.matchAll(/## Mac mini (M\d+), 16 GB[^\n]*\n\n([\s\S]*?)\n\n/g)) for (const line of lines.split('\n').slice(2)) {
     // Our newer Mac stands in the table of the older chip too, for whoever looks for that one. It is counted once, under its own chip.
     if (/\bthe newer M\d+/.test(line)) continue
-    const [first, d, w, m, had] = line.replaceAll('**', '').trim().replace(/^\||\|$/g, '').split('|').map((x, i) => i ? x.replace(/\[(.+?)\]\(.+?\)/g, '$1').trim() : x.trim()), [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/,\s*\[.*$/, '').replace(/^\s*(\((?:that's )?us\))?,?\s*/, '')
-    rows.push({ company, chip, url, place: LAND[place] ?? (place || null), currency: must(money(m)[1], `the month at ${company}`), day: money(d)[0], week: money(w)[0], month: money(m)[0], state: must(stateOf(had), `"${had}" at ${company}`), many: Number(/^Yes, (\d+)$/.exec(had)?.[1]) || null, abroad: /in the US (US\$[\d.,]*\d)/.exec(m)?.[1] })
+    const [first, d, w, m, had] = line.replaceAll('**', '').replace(/<!--live ours-->(.*?)<!--\/live-->/g, '$1').trim().replace(/^\||\|$/g, '').split('|').map((x, i) => i ? x.replace(/\[(.+?)\]\(.+?\)/g, '$1').trim() : x.trim())
+    const [, company, url, tail] = must(/^\[(.+?)\]\((.+?)\)(.*)/.exec(first), `a line of the ${chip} table`), place = tail.replace(/,\s*\[.*$/, '').replace(/^\s*(?:\((?:that's us|us|publisher)\))?,?\s*/, '')
+    const priced = chip === 'M4' && m4Check && ['Bookingmac', 'Scaleway'].includes(company) ? date(m4Check) : on
+    rows.push({ company, chip, url, priced, place: LAND[place] ?? (place || null), currency: must(money(m)[1], `the month at ${company}`), day: money(d)[0], week: money(w)[0], month: money(m)[0], state: must(stateOf(had), `"${had}" at ${company}`), many: Number(/^Yes, (\d+)$/.exec(had)?.[1]) || null, abroad: /in the US (US\$[\d.,]*\d)/.exec(m)?.[1] })
   }
   must(rows.length, 'the two tables of 16 GB')
   return { on, rows }
@@ -91,7 +95,7 @@ export function rowsOf({ page, now, ours, ecb }) {
         // Our price page also knows the lengths of time that can't be had right now.
         told.add(`${co.name} ${chip}`)
         const x = listed.find(x => x.company === co.name && x.chip === chip && x.month === month)
-        if (x) { url = x.url; if (day === null && x.day !== null || week === null && x.week !== null) priced = on; day ??= x.day; week ??= x.week; if (x.abroad) notes.push(`${x.abroad} a month in the US.`) }
+        if (x) { url = x.url; if (day === null && x.day !== null || week === null && x.week !== null) priced = x.priced; day ??= x.day; week ??= x.week; if (x.abroad) notes.push(`${x.abroad} a month in the US.`) }
       }
       if (disk) notes.push(disk < 1000 ? `${disk} GB disk.` : `${disk / 1000} TB disk.`)
       if (plan) notes.push(`Plan "${plan}".`)
@@ -112,7 +116,7 @@ export function rowsOf({ page, now, ours, ecb }) {
     if (liveCo && state === 'now') { state = liveCo.state === 'unknown' ? 'not said' : 'none'; looked = liveCo.checked_at.slice(0, 10) }
     // MacWeb Base M6 16 GB moved from Silicon Valley "coming soon" to live orders in New York Metro (checked 29 December 2026).
     if (x.company === 'MacWeb' && x.chip === 'M6' && state === 'coming soon') { state = 'takes orders'; place = 'New York, US' }
-    add({ company: x.company, machine: 'Mac mini', chip: x.chip, memory: 16, place, day: x.day, week: x.week, month: x.month, currency: x.currency, state, many: state === 'now' ? x.many : null, priced: on, looked, url: x.url, tax: BEFORE_TAX.has(x.company) ? 'before tax' : liveTax, notes: x.company === 'MacHive' ? ['512 GB disk.'] : [] })
+    add({ company: x.company, machine: 'Mac mini', chip: x.chip, memory: 16, place, day: x.day, week: x.week, month: x.month, currency: x.currency, state, many: state === 'now' ? x.many : null, priced: x.priced, looked, url: x.url, tax: BEFORE_TAX.has(x.company) ? 'before tax' : liveTax, notes: x.company === 'MacHive' ? ['512 GB disk.'] : [] })
   }
   const TIER = { '': 0, Pro: 1, Max: 2, Ultra: 3 }, key = x => { const m = /^M(\d+)\s*(\w*)/.exec(x.chip); return [m ? 0 : 1, m ? -m[1] : 0, m ? TIER[m[2]] ?? 4 : 0, x.price_month_usd === null ? 1 : 0, x.price_month_usd ?? 0, x.company.toLowerCase(), x.place ?? ''] }
   const keyed = rows.map(x => [key(x), x]).sort(([a], [b]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0 })
