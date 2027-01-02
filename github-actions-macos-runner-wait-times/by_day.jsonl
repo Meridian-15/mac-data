@@ -29,4 +29,4 @@
 {"day_utc":"2026-12-29","chip":"Apple","builds":3261,"mac_within_2_minutes":2437,"mac_later":519,"no_mac":305,"pct_within_2_minutes":74.7,"pct_no_mac":9.4,"counted":"live","projects":767}
 {"day_utc":"2026-12-30","chip":"Apple","builds":3417,"mac_within_2_minutes":2671,"mac_later":527,"no_mac":219,"pct_within_2_minutes":78.2,"pct_no_mac":6.4,"counted":"live","projects":767}
 {"day_utc":"2026-12-31","chip":"Apple","builds":3642,"mac_within_2_minutes":3124,"mac_later":412,"no_mac":106,"pct_within_2_minutes":85.8,"pct_no_mac":2.9,"counted":"live","projects":767}
-{"day_utc":"2027-01-01","chip":"Apple","builds":3382,"mac_within_2_minutes":2904,"mac_later":413,"no_mac":65,"pct_within_2_minutes":85.9,"pct_no_mac":1.9,"counted":"live","projects":765}
+{"day_utc":"2027-01-01","chip":"Apple","builds":3383,"mac_within_2_minutes":2904,"mac_later":414,"no_mac":65,"pct_within_2_minutes":85.8,"pct_no_mac":1.9,"counted":"live","projects":765}
