@@ -14,7 +14,7 @@ RentAMac,Mac mini,M6,16,,129,65,22,not said,,,129,65,22,USD,not recorded,2026-12
 MacRental,Mac mini,M6,24,"Prague, Czechia",136.55,51.87,10.59,later,2027-01-05,,129,49,10,EUR,before tax,2027-01-02,2027-01-02,https://macrental.eu/availability,
 DedicatedMac,Mac mini,M6,16,"Phoenix, US",139,69,18,none,,,139,69,18,USD,not mentioned,2026-12-30,2027-01-02,https://dedicatedmac.io/,
 LoginMini,Mac mini,M6,16,US East Coast,139,,,not said,,,139,,,USD,not mentioned,2026-12-29,2026-12-29,https://loginmini.com/,
-MacRun,Mac mini,M6,16,"New Jersey, US",139,59,15,now,,1,139,59,15,USD,not mentioned,2027-01-02,2027-01-02,https://macrun.dev/rent-a-mac-mini,
+MacRun,Mac mini,M6,16,"New Jersey, US",139,59,15,now,,2,139,59,15,USD,not mentioned,2027-01-02,2027-01-02,https://macrun.dev/rent-a-mac-mini,
 MacVeo,Mac mini,M6,16,"Charlotte, US",139,55,15,pre-order,,,139,55,15,USD,not recorded,2026-12-30,2026-12-30,https://macveo.com/,
 QuickServers,Mac mini,M6,16,"Phoenix, US",139,,,takes orders,,,139,,,USD,not recorded,2026-12-30,2026-12-30,https://www.quickservers.net/mac-mini-hosting,
 Roomier,Mac mini,M6,16,"Calgary, Canada",139,59,15,now,,1,139,59,15,USD,before tax,2027-01-02,2027-01-02,https://roomier.dev/mac?from=huggingface,"This is us. 245 GB disk, 130 GB of it free. Tax is added in the US and Canada, and everywhere else it is in the price. The renter is a standard user, without sudo, unless they ask for administrator rights."
@@ -22,10 +22,10 @@ MacMiniForRent,Mac mini,M6,24,"Istanbul, Türkiye",139.85,,,now,,,139.85,,,USD,n
 HostMyApple,Mac mini,M6,16,,139.99,,,takes orders,,,139.99,,,USD,not recorded,2026-12-30,2026-12-30,https://www.hostmyapple.com/dedicated-mac-hosting,
 Macly,Mac mini,M6,16,,139.99,64.99,19.99,takes orders,,,139.99,64.99,19.99,USD,not recorded,2026-12-30,2026-12-30,https://macly.io/pricing,
 JUUZ,Mac mini,M6,16,"Amsterdam, Netherlands",147.13,,,now,,3,139,,,EUR,before tax,2027-01-02,2027-01-02,https://juuz.com/cloud/,
-macOS Cloud,Mac mini,M6,16,,149,59,15,none,,,149,59,15,USD,not mentioned,2027-01-02,2027-01-02,https://macoscloud.com/rent-mac-mini,
+macOS Cloud,Mac mini,M6,16,,149,59,15,now,,1,149,59,15,USD,not mentioned,2027-01-02,2027-01-02,https://macoscloud.com/rent-mac-mini,
 MacWeb,Mac mini,M6,16,"Silicon Valley, US",149,,,takes orders,,,149,,,USD,not recorded,2026-12-30,2026-12-30,https://macweb.com/macmini,
 My Remote Mac,Mac mini,M6,16,,149,,22,takes orders,,,149,,22,USD,before tax,2026-12-30,2026-12-30,https://myremotemac.com/pricing,
-UnifiedRack,Mac mini,M6,32,US,149,,13.7,none,,,149,,13.7,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
+UnifiedRack,Mac mini,M6,32,US,149,,13.7,not said,,,149,,13.7,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
 Mac mini Vault,Mac mini,M6,16,"Milwaukee and Phoenix, US",149.99,,,none,,,149.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
 MacsSan,Mac mini,M6,16,9 countries,149.99,,,now,,9,149.99,,,USD,before tax,2027-01-02,2027-01-02,https://www.macssan.com/pricing,
 RunMac,Mac mini,M6,16,"Sydney, Australia",159,75,17,none,,,159,75,17,USD,before tax,2027-01-02,2027-01-02,https://runmac.dev/,512 GB disk.
@@ -53,11 +53,11 @@ macOS Cloud,Mac mini,M6,32,,219,109,25,none,,,219,109,25,USD,not mentioned,2027-
 IPHOST,Mac mini,M6,32,"Chișinău, Moldova",223.15,,,now,,,223.15,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,
 DedicatedMac,Mac mini,M6,24,"Phoenix, US",229,115,,none,,,229,115,,USD,not mentioned,2026-12-27,2027-01-02,https://dedicatedmac.io/,
 Vantix,Mac mini,M6,24,US,229,,,now,,16,229,,,USD,not mentioned,2027-01-02,2027-01-02,https://vantixservers.com/pricing,
-Bookingmac,Mac mini,M6,16,,240,61.6,10,not said,,,240,61.6,10,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac mini,M6,16,,240,61.6,10,none,,,240,61.6,10,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 Vantix,Mac mini,M6,32,US,259.99,,,now,,5,259.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://vantixservers.com/pricing,
-Bookingmac,Mac mini,M6,24,,300,77,12.5,not said,,,300,77,12.5,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,"512 GB disk. Plan ""M6 Max"". 4.4% + US$0.30 checkout service fee."
+Bookingmac,Mac mini,M6,24,,300,77,12.5,now,,,300,77,12.5,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,"512 GB disk. Plan ""M6 Max"". 4.4% + US$0.30 checkout service fee."
 MacMetro,Mac mini,M5 Pro,24,"New York, US",229,,,now,,,229,,,USD,not mentioned,2027-01-02,2027-01-02,https://macmetro.com/,
-macOS Cloud,Mac mini,M5 Pro,24,,239,119,28,none,,,239,119,28,USD,not mentioned,2027-01-02,2027-01-02,https://macoscloud.com/rent-mac-mini,
+macOS Cloud,Mac mini,M5 Pro,24,,239,119,28,now,,1,239,119,28,USD,not mentioned,2027-01-02,2027-01-02,https://macoscloud.com/rent-mac-mini,
 JUUZ,Mac mini,M5 Pro,24,"Amsterdam, Netherlands",242.4,,,now,,2,229,,,EUR,before tax,2027-01-02,2027-01-02,https://juuz.com/cloud/,
 Virtualized,Mac mini,M5 Pro,24,,249.99,,,none,,,249.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
 Mac mini Vault,Mac mini,M5 Pro,48,"Milwaukee and Phoenix, US",259.99,,,none,,,259.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
@@ -68,12 +68,12 @@ MacRental,Mac mini,M5 Pro,64,"Prague, Czechia",369.42,125.96,26.46,later,2027-01
 DedicatedMac,Mac mini,M5 Pro,64,"Phoenix, US",439,220,,now,,,439,220,,USD,not mentioned,2026-12-27,2027-01-02,https://dedicatedmac.io/,
 IPHOST,Mac Studio,M5 Max,36,"Chișinău, Moldova",297.89,,,none,,,297.89,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,512 GB disk.
 MacMetro,Mac Studio,M5 Max,36,"New York, US",329,,,none,,,329,,,USD,not mentioned,2027-01-02,2027-01-02,https://macmetro.com/,
-UnifiedRack,,M5 Max,36,US,329,,30,none,,,329,,30,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
-Bookingmac,Mac Studio,M5 Max,36,,400,,,not said,,,400,,,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",475.27,178.89,37.05,now,,1,449,169,35,EUR,before tax,2027-01-02,2027-01-02,https://macrental.eu/availability,
-MacRental,Mac Studio,M5 Max,128,"Prague, Czechia",686.97,252.98,51.87,now,,2,649,239,49,EUR,before tax,2027-01-02,2027-01-02,https://macrental.eu/availability,
+UnifiedRack,,M5 Max,36,US,329,,30,not said,,,329,,30,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
+Bookingmac,Mac Studio,M5 Max,36,,400,,,none,,,400,,,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+MacRental,Mac Studio,M5 Max,64,"Prague, Czechia",475.27,178.89,37.05,later,2027-01-02,,449,169,35,EUR,before tax,2027-01-02,2027-01-02,https://macrental.eu/availability,
+MacRental,Mac Studio,M5 Max,128,"Prague, Czechia",686.97,252.98,51.87,now,,3,649,239,49,EUR,before tax,2027-01-02,2027-01-02,https://macrental.eu/availability,
 JUUZ,Mac Studio,M5 Max,128,"Amsterdam, Netherlands",951.59,,,now,,1,899,,,EUR,before tax,2027-01-02,2027-01-02,https://juuz.com/cloud/,
-Bookingmac,Mac Studio,M5 Ultra,96,,685,,,not said,,,685,,,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M5 Ultra,96,,685,,,none,,,685,,,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 MacRental,Mac Studio,M5 Ultra,256,"Prague, Czechia",1216.22,454.1,94.21,now,,4,1149,429,89,EUR,before tax,2027-01-02,2027-01-02,https://macrental.eu/availability,
 xaweho,Mac mini,M4,16,Germany,83.62,,,none,,,79,,,EUR,included,2027-01-02,2027-01-02,https://xaweho.de/en/apple-nas/mac-mini/,"12-month minimum term. 256 GB disk. Plan ""M4 Solo""."
 My Remote Mac,Mac mini,M4,16,,85,,14,takes orders,,,85,,14,USD,before tax,2026-12-30,2026-12-30,https://myremotemac.com/pricing,
@@ -101,13 +101,13 @@ RentAMac,Mac mini,M4,16,,119,59,19,not said,,,119,59,19,USD,not recorded,2026-12
 HostMyApple,Mac mini,M4,16,,119.99,,,takes orders,,,119.99,,,USD,not recorded,2026-12-30,2026-12-30,https://www.hostmyapple.com/dedicated-mac-hosting,
 Macly,Mac mini,M4,16,,119.99,49.99,14.99,takes orders,,,119.99,49.99,14.99,USD,not recorded,2026-12-30,2026-12-30,https://macly.io/pricing,
 OakHost,Mac mini,M4,16,Germany,121.73,,,none,,,115,,,EUR,before tax,2027-01-02,2027-01-02,https://www.oakhost.com/mac-mini-hosting,
-JUUZ,Mac mini,M4,16,"Amsterdam, Netherlands",125.96,,,now,,4,119,,,EUR,before tax,2027-01-02,2027-01-02,https://juuz.com/cloud/,
+JUUZ,Mac mini,M4,16,"Amsterdam, Netherlands",125.96,,,now,,1,119,,,EUR,before tax,2027-01-02,2027-01-02,https://juuz.com/cloud/,
 IPHOST,Mac mini,M4,16,"Chișinău, Moldova",127.06,,,now,,,127.06,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,
 MacWeb,Mac mini,M4,16,"Silicon Valley, US",129,,,coming soon,,,129,,,USD,not recorded,2026-12-30,2026-12-30,https://macweb.com/macmini,
 RunMac,Mac mini,M4,16,"Sydney, Australia",129,65,15,none,,,129,65,15,USD,before tax,2027-01-02,2027-01-02,https://runmac.dev/,512 GB disk.
 Mac mini Vault,Mac mini,M4,16,"Milwaukee and Phoenix, US",134.99,,,none,,,134.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
 IPHOST,Mac mini,M4,16,"Chișinău, Moldova",137.73,,,now,,,137.73,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,
-Bookingmac,Mac mini,M4,16,,140,35.93,5.83,not said,,,140,35.93,5.83,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac mini,M4,16,,140,35.93,5.83,now,,,140,35.93,5.83,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 OakHost,Mac mini,M4,32,Germany,142.9,,,none,,,135,,,EUR,before tax,2027-01-02,2027-01-02,https://www.oakhost.com/mac-mini-hosting,
 HostMyServers,Mac mini,M4,16,France,145.1,,,none,,,137.08,,,EUR,before tax,2027-01-02,2027-01-02,https://www.hostmyservers.fr/en/dedicated-servers/mac-mini,
 Mac mini Vault,Mac mini,M4,16,"Milwaukee and Phoenix, US",149.99,,,none,,,149.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
@@ -129,7 +129,7 @@ IPHOST,Mac mini,M4,24,"Chișinău, Moldova",186.85,,,now,,,186.85,,,USD,before t
 HostMyServers,Mac mini,M4,32,France,193.79,,,none,,,183.08,,,EUR,before tax,2027-01-02,2027-01-02,https://www.hostmyservers.fr/en/dedicated-servers/mac-mini,
 DedicatedMac,Mac mini,M4,24,"Phoenix, US",204,122,,now,,,204,122,,USD,not mentioned,2026-12-27,2027-01-02,https://dedicatedmac.io/,
 Mac mini Vault,Mac mini,M4,32,"Milwaukee and Phoenix, US",214.99,,,none,,,214.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
-Bookingmac,Mac mini,M4,24,,240,61.6,10,not said,,,240,61.6,10,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,"512 GB disk. Plan ""M4 Max"". 4.4% + US$0.30 checkout service fee."
+Bookingmac,Mac mini,M4,24,,240,61.6,10,none,,,240,61.6,10,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,"512 GB disk. Plan ""M4 Max"". 4.4% + US$0.30 checkout service fee."
 MacRent,Mac mini,M4,16,Europe,,89,15,now,,,,89,15,USD,before tax,2027-01-02,2027-01-02,https://www.macrent.cloud/,
 IPHOST,Mac mini,M4 Pro,24,"Chișinău, Moldova",191.12,,,now,,,191.12,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,
 MacMetro,Mac mini,M4 Pro,24,"New York, US",199,,,now,,,199,,,USD,not mentioned,2027-01-02,2027-01-02,https://macmetro.com/,
@@ -142,14 +142,14 @@ Mac mini Vault,Mac mini,M4 Pro,64,"Milwaukee and Phoenix, US",274.99,,,none,,,27
 OakHost,Mac mini,M4 Pro,64,Germany,275.21,,,none,,,260,,,EUR,before tax,2027-01-02,2027-01-02,https://www.oakhost.com/mac-mini-hosting,
 Mac mini Vault,Mac mini,M4 Pro,64,"Milwaukee and Phoenix, US",314.99,,,none,,,314.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
 IPHOST,Mac Studio,M4 Max,36,"Chișinău, Moldova",265.86,,,none,,,265.86,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,512 GB disk.
-Bookingmac,Mac Studio,M4 Max,48,,309,79.31,12.88,not said,,,309,79.31,12.88,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M4 Max,36,,350,89.83,14.58,not said,,,350,89.83,14.58,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M4 Max,64,,389,99.84,16.21,not said,,,389,99.84,16.21,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M4 Max,48,,309,79.31,12.88,none,,,309,79.31,12.88,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M4 Max,36,,350,89.83,14.58,now,,,350,89.83,14.58,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M4 Max,64,,389,99.84,16.21,none,,,389,99.84,16.21,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 JUUZ,Mac Studio,M4 Max,64,"Amsterdam, Netherlands",485.85,,,now,,1,459,,,EUR,before tax,2027-01-02,2027-01-02,https://juuz.com/cloud/,
-Bookingmac,Mac Studio,M4 Max,128,,559,143.48,23.29,not said,,,559,143.48,23.29,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M3 Ultra,96,,500,,,not said,,,500,,,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M3 Ultra,512,,1399,,,not said,,,1399,,,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M3 Ultra,256,,1400,,,not said,,,1400,,,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M4 Max,128,,559,143.48,23.29,none,,,559,143.48,23.29,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M3 Ultra,96,,500,,,now,,,500,,,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M3 Ultra,512,,1399,,,none,,,1399,,,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M3 Ultra,256,,1400,,,now,,,1400,,,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 Virtualized,Mac mini,M2,8,,59.99,,,none,,,59.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
 IPHOST,Mac mini,M2,8,"Chișinău, Moldova",84.35,,,none,,,84.35,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,
 FeldHost,Mac mini,M2,8,"Prague, Czechia",88.55,,,none,,,2050,,,CZK,before tax,2027-01-02,2027-01-02,https://www.feldhost.cz/apple-mac-mini?language=english,
@@ -174,19 +174,19 @@ IPHOST,Mac mini,M2 Pro,16,"Chișinău, Moldova",148.41,,,none,,,148.41,,,USD,bef
 IPHOST,Mac mini,M2 Pro,16,"Chișinău, Moldova",169.76,,,none,,,169.76,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,1 TB disk.
 OakHost,Mac mini,M2 Pro,32,Germany,190.53,,,none,,,180,,,EUR,before tax,2027-01-02,2027-01-02,https://www.oakhost.com/mac-mini-hosting,
 Mac mini Vault,Mac mini,M2 Pro,32,"Milwaukee and Phoenix, US",254.99,,,none,,,254.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
-Bookingmac,Mac Studio,M2 Max,32,,199,51.08,8.29,not said,,,199,51.08,8.29,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M2 Max,64,,279,71.61,11.63,not said,,,279,71.61,11.63,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M2 Max,96,,339,87.01,14.13,not said,,,339,87.01,14.13,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M2 Ultra,64,,439,112.68,18.29,not said,,,439,112.68,18.29,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M2 Ultra,128,,539,138.34,22.46,not said,,,539,138.34,22.46,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M2 Ultra,192,,689,176.84,28.71,not said,,,689,176.84,28.71,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-UnifiedRack,Mac mini,M1,8,US,39,,3.59,none,,,39,,3.59,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
+Bookingmac,Mac Studio,M2 Max,32,,199,51.08,8.29,none,,,199,51.08,8.29,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M2 Max,64,,279,71.61,11.63,none,,,279,71.61,11.63,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M2 Max,96,,339,87.01,14.13,none,,,339,87.01,14.13,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M2 Ultra,64,,439,112.68,18.29,none,,,439,112.68,18.29,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M2 Ultra,128,,539,138.34,22.46,none,,,539,138.34,22.46,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M2 Ultra,192,,689,176.84,28.71,none,,,689,176.84,28.71,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+UnifiedRack,Mac mini,M1,8,US,39,,3.59,not said,,,39,,3.59,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
 xaweho,Mac mini,M1,8,Germany,51.87,,,none,,,49,,,EUR,included,2027-01-02,2027-01-02,https://xaweho.de/en/apple-nas/mac-mini/,At least 8 GB memory. 3-month minimum term. 256 GB disk.
 Virtualized,Mac mini,M1,8,,59.99,,,none,,,59.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
 HostMyServers,Mac mini,M1,8,France,67.74,,,none,,,64,,,EUR,before tax,2027-01-02,2027-01-02,https://www.hostmyservers.fr/en/dedicated-servers/mac-mini,
 LoginMini,Mac mini,M1,8,US East Coast,69,,,not said,,,69,,,USD,not mentioned,2026-12-29,2026-12-29,https://loginmini.com/,
 OakHost,Mac mini,M1,8,Germany,74.1,,,none,,,70,,,EUR,before tax,2027-01-02,2027-01-02,https://www.oakhost.com/mac-mini-hosting,
-JustMac,MacBook Air,M1,8,Australia,79,35,10,now,,,79,35,10,USD,not mentioned,2027-01-02,2027-01-02,https://justmac.app/en/prices,
+JustMac,MacBook Air,M1,8,Australia,79,35,10,none,,,79,35,10,USD,not mentioned,2027-01-02,2027-01-02,https://justmac.app/en/prices,
 Virtualized,Mac mini,M1,8,,79.99,,,none,,,79.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
 OakHost,Mac mini,M1,16,Germany,84.68,,,none,,,80,,,EUR,before tax,2027-01-02,2027-01-02,https://www.oakhost.com/mac-mini-hosting,
 Mac mini Vault,Mac mini,M1,16,"Milwaukee and Phoenix, US",84.99,,,none,,,84.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
@@ -197,12 +197,12 @@ JustMac,MacBook Pro,M1,8,Australia,91,41,12,none,,,91,41,12,USD,not mentioned,20
 IPHOST,Mac mini,M1,16,"Chișinău, Moldova",95.03,,,none,,,95.03,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,
 Mac mini Vault,Mac mini,M1,16,"Milwaukee and Phoenix, US",114.99,,,none,,,114.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
 Mac mini Vault,Mac mini,M1,16,"Milwaukee and Phoenix, US",154.99,,,none,,,154.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
-Bookingmac,Mac Studio,M1 Max,32,,159,40.81,6.63,not said,,,159,40.81,6.63,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M1 Max,64,,229,58.78,9.54,not said,,,229,58.78,9.54,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-UnifiedRack,,M1 Max,64,US,249,,23,none,,,249,,23,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
+Bookingmac,Mac Studio,M1 Max,32,,159,40.81,6.63,none,,,159,40.81,6.63,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M1 Max,64,,229,58.78,9.54,none,,,229,58.78,9.54,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+UnifiedRack,,M1 Max,64,US,249,,23,not said,,,249,,23,USD,before tax,2027-01-02,2027-01-02,https://unifiedrack.com/pricing,
 IPHOST,Mac Studio,M1 Ultra,64,"Chișinău, Moldova",297.89,,,none,,,297.89,,,USD,before tax,2027-01-02,2027-01-02,https://iphost.online/buy-apple-mac-dedicated-servers,1 TB disk.
-Bookingmac,Mac Studio,M1 Ultra,64,,339,87.01,14.13,not said,,,339,87.01,14.13,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
-Bookingmac,Mac Studio,M1 Ultra,128,,459,117.81,19.13,not said,,,459,117.81,19.13,USD,not mentioned,2027-01-01,2027-01-01,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M1 Ultra,64,,339,87.01,14.13,none,,,339,87.01,14.13,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
+Bookingmac,Mac Studio,M1 Ultra,128,,459,117.81,19.13,none,,,459,117.81,19.13,USD,not mentioned,2027-01-02,2027-01-02,https://bookingmac.com/pricing,4.4% + US$0.30 checkout service fee.
 Virtualized,Mac mini,Intel i5 Hex-Core,16,,49.99,,,none,,,49.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://portal.virtualized.gg/index.php?rp=/store/dedicated-mac-mini,
 Mac mini Vault,Mac mini,Intel Quad-Core,16,"Milwaukee and Phoenix, US",54.99,,,none,,,54.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
 Mac mini Vault,Mac mini,Intel Hex-Core,16,"Milwaukee and Phoenix, US",59.99,,,none,,,59.99,,,USD,not mentioned,2027-01-02,2027-01-02,https://www.macminivault.com/dedicated-mac-mini/,
